@@ -142,3 +142,12 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 
 ### Instagram-URL, optionale Mengen, Dialogfokus und kompakte Navigation
 60 Tests erfolgreich (inklusive öffentlicher Instagram-Metadaten/oEmbed-Fallback über kontrollierte Testantworten, Linknormalisierung, Auswahl des passenden Posts statt Empfehlungen, optionaler Mengen im Backup und Erhalt unbekannter Mengen beim Skalieren/Einkauf). Live-Netzwerkprüfung des vom Nutzer gelieferten Reels DfuzfPpt9mw: Hähnchensalat, 14 Zutaten, zwei Portionen, Zubereitung und Bildquelle erkannt. Im getrennten Browserdatenstand per URL importiert, ohne erfundene Mengen gespeichert und wieder geöffnet; 14 Zutaten, davon drei ohne Menge. Dialogfokus liegt nicht auf X, Speichern im Kopf, Löschen unten. Google-Bilder-Knopf öffnet korrekte Bildersuche mit Rezepttitel; Google zeigte im Test eine CAPTCHA-Abfrage, nicht umgangen. Mini-Navigation mit sechs Direktbuttons visuell geprüft. Keine Änderungen an den eigentlichen Browser-Nutzerdaten. Interne Asset-Version 20261210-06.
+
+## 2026-12-10: Cloud recipe file and URL imports
+
+- 83 automated tests and syntax/ES5 checks pass, including URL origin checks, public A/AAAA DNS checks, private redirect rejection, response limits, OCR layout and line reconstruction.
+- Chrome browser: JPEG/PNG selection through the native file chooser succeeds. A user-provided recipe screenshot was recognized with title, time, ingredients and four instructions; its photo was cropped into the draft. The same flow was verified on the Access-protected production app, with self-hosted OCR/WASM and no CSP errors.
+- Chrome browser: synthetic text PDF with an embedded JPEG yielded the recipe text and photo in the draft.
+- Production URL route: a public structured recipe page from Einfach Backen yielded ingredient data, steps and original photo in the editor. Test drafts were not saved to family state.
+- OCR remains heuristic: source omissions, uncertain serving counts, text recognition and photo boundaries require review. The old iPad is a viewer; file import requires a modern browser. Safari on macOS and iPhone still need user verification.
+- Source recipe screenshots and test files stay outside the repository. No new cloud credentials, OCR service or R2 bucket.

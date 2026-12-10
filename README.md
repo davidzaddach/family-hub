@@ -27,10 +27,12 @@ Lokale Vorschau: http://127.0.0.1:4173 . Alternativ `Family-Hub-starten.command`
 
 ## Rezepte importieren
 
-- Lokale Vorschau: öffentliche Webseiten mit strukturierten Rezeptdaten, Text-PDFs und eingefügter Rezepttext. Kein OCR für reine Scans.
-- Instagram: öffentliche Rezeptbeschreibungen können gelesen werden, sofern Instagram sie bereitstellt; kein Zugriff auf private oder loginpflichtige Beiträge.
-- Cloud: Instagram- und Bildrouten vorhanden; **PDF- und allgemeiner Webseitenimport noch nicht cloudfähig**. Rezeptimporte aus anderen iPhone-Apps sind der nächste geplante Schritt; unterstützte Exportformate stehen noch nicht fest.
-- Importierte Inhalte vor dem Speichern prüfen. Fehlende Zeit-/Portionswerte werden als Vorschläge markiert. Bildabruf hängt von Anbieter, Hostfreigabe und Quelle ab; alternativ eigenes Foto verwenden.
+- Cloud und lokale Vorschau: öffentliche HTTPS-Webseiten mit strukturierten Rezeptdaten; Rezeptbilder werden mit übernommen, sofern die Quelle sie öffentlich bereitstellt.
+- PDF, JPEG und PNG bis 10 MB: Verarbeitung im aktuellen Browser auf Mac/iPhone. Text-PDFs werden direkt ausgelesen; Bilder und Scans erhalten deutsche Texterkennung im Browser. Maximal 15 PDF-Seiten. Erkannte Angaben vor dem Speichern prüfen.
+- OCR/PDF-Bibliotheken und Sprachmodell werden nur bei Bedarf von derselben privaten App geladen (zusammen ca. 19 MB Assets; je nach Gerät wird nur eine der beiden OCR-Varianten benötigt). Kein externer OCR-Dienst, kein zusätzlicher Schlüssel, kein R2. Der Import auf dem alten Küchen-iPad wird nicht vorausgesetzt; dort bleiben Anzeige und Synchronisation erhalten.
+- Rezeptbilder: größtes eingebettetes PDF-Foto bzw. erkannter Fotobereich eines Screenshots. Die Erkennung ist eine Heuristik; die Vorschau prüfen und gegebenenfalls ein anderes Foto wählen. Fehlt das Originalbild, ist vor dem Speichern eine Bestätigung erforderlich.
+- Instagram: öffentliche Rezeptbeschreibungen nur, sofern Instagram sie bereitstellt. Ein reiner Körbchen-Teilen-Link enthält eventuell nur Titel/Bild und ersetzt keinen vollständigen Export.
+- Bibliotheksdateien sind mit Lizenzhinweisen eingecheckt; nach `npm ci` reproduzierbar mit `npm run build:imports` aktualisieren.
 
 ## Sicherheit und Deployment
 

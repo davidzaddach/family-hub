@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {fetchSource} from '../server/web-source.mjs';
 import {importInstagram} from './instagram.mjs';
 import {body,fetchRecipe,pdfText,imageData,searchImages} from './import-source.mjs';
 import {readFile} from 'node:fs/promises';
@@ -6,11 +7,11 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
 const root=path.resolve(fileURLToPath(new URL('../public/',import.meta.url)));
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.wasm':'application/wasm','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg'};
 const server=http.createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(req.headers.host!==host+':'+port){res.writeHead(403);res.end('Invalid host');return;}
-  if(['/api/import-url','/api/import-pdf','/api/image','/api/image-search','/api/import-instagram'].includes(url.pathname)){
+  if(['/api/import-image','/api/import-url','/api/import-pdf','/api/image','/api/image-search','/api/import-instagram'].includes(url.pathname)){
     const origin='http://'+req.headers.host;
     res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');
     if(req.method!=='POST'||req.headers['x-family-hub']!=='1'||req.headers.origin!==origin){res.writeHead(403);res.end(JSON.stringify({error:'Nur aus Family Hub erreichbar.'}));return;}
@@ -20,7 +21,8 @@ const server=http.createServer(async(req,res)=>{
         const bytes=await body(req,10*1024*1024);if(bytes.subarray(0,5).toString()!=='%PDF-')throw new Error('Bitte eine PDF-Datei auswählen.');result=await pdfText(bytes);
       }else{
         if(!/^application\/json/.test(req.headers['content-type']||''))throw new Error('JSON erwartet.');const input=JSON.parse((await body(req,4000)).toString());
-        if(url.pathname==='/api/import-instagram')result=await importInstagram(input.url);
+        if(url.pathname==='/api/import-image')result=await fetchSource(input.url,'image');
+        else if(url.pathname==='/api/import-instagram')result=await importInstagram(input.url);
         else if(url.pathname==='/api/image')result={image:await imageData(input.url)};
         else if(url.pathname==='/api/image-search')result={images:await searchImages(input.query)};
         else result={text:await fetchRecipe(input.url),source:input.url};
