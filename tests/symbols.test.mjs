@@ -7,8 +7,8 @@ import '../public/transfer.js';
 import {validState} from '../server/validation.mjs';
 const S=globalThis.HubSymbols,C=globalThis.HubCore,T=globalThis.HubTransfer;
 test('catalog search supports German names, aliases, accents and category filters',()=>{
- assert.equal(S.entries.length,333);assert.equal(new Set(S.entries.map(x=>x.id)).size,S.entries.length);
- for(const term of ['Ingwer','Käse','Kaese','Baumkuchen','Gemüsebrühe','Seife','Öl','Balsamicocreme','Flasche','Schaufel','Batterie','Pflaster']){
+ assert.equal(S.entries.length,343);assert.equal(new Set(S.entries.map(x=>x.id)).size,S.entries.length);
+ for(const term of ['Ingwer','Käse','Kaese','Baumkuchen','Gemüsebrühe','Seife','Öl','Balsamicocreme','Flasche','Schaufel','Batterie','Pflaster','Joghurt','Becher','Crème fraîche','Creme fraiche']){
   assert.ok(S.search(term).length,term);
  }
  assert.ok(S.search('baumkuchen').some(x=>x.label==='Kuchenstück'));

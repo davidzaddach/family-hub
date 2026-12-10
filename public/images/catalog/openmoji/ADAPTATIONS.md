@@ -3,3 +3,5 @@
 Original graphics by OpenMoji (https://openmoji.org/), CC BY-SA 4.0.
 
 The fh-oil, fh-olive-oil, fh-balsamic, fh-vinegar, fh-juice, fh-syrup and fh-milk SVGs adapt E0CD.svg at revision 2626daf9a485dae485c32dbcd01bc51b742c3009. Family Hub changed bottle body colors only; geometry and outlines are unchanged. These modified SVGs remain licensed CC BY-SA 4.0, see LICENSE.txt. All other SVGs are unmodified.
+
+Family Hub original additions, also CC BY-SA 4.0: fh-yogurt.svg, fh-yogurt-fruit.svg, fh-creme.svg, fh-quark.svg, fh-cup.svg, fh-pumpkin.svg, fh-seeds.svg, fh-broth.svg, fh-curry.svg, fh-flour.svg. Geometric drawings use the same 72px canvas, round black outlines and bright palette.

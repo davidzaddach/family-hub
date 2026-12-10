@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M35 17h30l8 17v48H27V34z" fill="#f3f0e2"/><path d="M35 17h30v12H35zM27 44h46v25H27z" fill="#9cbed4"/><path d="M34 34h32" stroke="#c2cfcf" stroke-width="3"/><path d="M49 49c-12 17-11 15 0 15 10 0 11 2 0-15" fill="#fff"/></svg>
+<svg id="emoji" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+  <g id="color">
+    <polygon fill="#fff" points="53.545 28 48.35 67 24.6 67 18.6794 28"/>
+    <polygon fill="#d0cfce" points="43.404 28 38.35 67 48.35 67 53.404 28"/>
+  </g>
+  <g id="line">
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="2" d="m17,17L24.6,67L48.35,67L55,17"/>
+  </g>
+</svg>

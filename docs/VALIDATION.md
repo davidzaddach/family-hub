@@ -188,3 +188,10 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Browser: long recipe title renders fully at 14 px in a 220 px card, short title remains 23 px, no horizontal overflow. Font fitting is capped at a readable minimum and permits extra height for unusually long names.
 - Browser: eggs offer 6, 10, 12 and 24 pieces; icon stays after adding and selecting 10, then changes to milk only on typing the next ingredient. Tests preserve mass/volume suggestions and avoid treating egg noodles as eggs.
 - Syntax/ES5 checks and all 107 automated tests pass. Production family data was not modified by these UI tests.
+
+## Uniform ingredient art and dairy tubs · 2026-12-10
+
+- Reviewed all default ingredient SVGs as a rendered contact sheet. Existing default keys are retained while artwork now uses the same 72px canvas, bright palette and round black outlines as the OpenMoji catalog. Source mappings and licensing are documented in ingredients/CREDITS.md; saved user symbol assignments are preserved.
+- Added catalog/default art for yoghurt, fruit yoghurt, crème fraîche, quark, plain cups, pumpkin, seeds, broth cubes, curry and flour. Catalog now contains 343 entries. New original drawings are licensed CC BY-SA 4.0 alongside existing OpenMoji assets.
+- Search recognizes both accented and plain spellings of Crème fraîche. Automatic ingredient matching distinguishes yoghurt, quark and sour cream from milk/whipping cream, preserving coconut milk behavior.
+- All 108 automated tests passed, including passive SVG markup, file presence, search, data validation and dairy matching. No private family data was changed.

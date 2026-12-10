@@ -137,7 +137,8 @@
   function normalizeEventTime(value){value=String(value||'').trim();var m=value.match(/^(\d{1,2})(?::(\d{2}))?$/);if(!m||+m[1]>23||m[2]!==undefined&&+m[2]>59)return '';return pad(+m[1])+':'+(m[2]||'00');}
   function ingredientInitials(name){var words=String(name||'').replace(/[^a-zA-ZäöüÄÖÜß0-9 ]/g,' ').trim().split(/\s+/);return (words.length>1?words[0].charAt(0)+words[1].charAt(0):words[0].slice(0,2)).toUpperCase();}
   function ingredientIcon(name) {
-    var n=normalize(name),rules=[
+    var n=normalize(name).replace(/[éèêë]/g,'e').replace(/[îï]/g,'i'),rules=[
+      ['creme',/creme\s*fraiche|cremefraiche|schmand|sauerrahm|saure\s*sahne/],['yogurt',/joghurt|jogurt|yoghurt|yogurt/],['quark',/quark|skyr/],['cup',/becher/],
       ['seeds',/kurbiskern(?!ol)|sonnenblumenkern|pinienkern|sesam|leinsamen/],['pumpkin',/hokkaido|kurbis(?!kern)/],['ginger',/ingwer|ginger/],['broth',/bruh|bouillon|stock cube/],['curry',/currypulver|curry powder|\bcurry\b/],
       ['apple',/apfel|apple/],['banana',/banan/],['bread',/brot|broet|toast|baguette/],['tomato',/tomat/],['pepper',/paprika|chili/],['potato',/kartoff|potato/],['onion',/zwiebel|knoblauch/],['carrot',/karott|mohre/],['coconut',/kokos/],['cheese',/feta|kase|parmesan|mozzarella/],['milk',/milch|sahne|joghurt|quark/],['eggs',/^(ei|eier|egg)/],['rice',/reis|couscous|quinoa/],['pasta',/pasta|nudel|spaghetti/],['flour',/mehl|zucker|hafer|flock/],['lemon',/zitrone|limette|orange/],['herbs',/krauter|basilikum|petersilie|salat|spinat/],['oil',/\bol\b|essig|olivenol|sonnenblumenol|kurbiskernol|rapsol/],['broccoli',/brokkoli|blumenkohl/],['cucumber',/gurke|zucchini/],['mushroom',/pilz|champignon/],['fish',/fisch|lachs|thunfisch/],['meat',/fleisch|hahn|huhn|hack|wurst/],['jar',/honig|marmelade|senf|gewurz|salz|pfeffer/]
     ];
