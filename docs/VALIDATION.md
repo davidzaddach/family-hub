@@ -195,3 +195,12 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Added catalog/default art for yoghurt, fruit yoghurt, crème fraîche, quark, plain cups, pumpkin, seeds, broth cubes, curry and flour. Catalog now contains 343 entries. New original drawings are licensed CC BY-SA 4.0 alongside existing OpenMoji assets.
 - Search recognizes both accented and plain spellings of Crème fraîche. Automatic ingredient matching distinguishes yoghurt, quark and sour cream from milk/whipping cream, preserving coconut milk behavior.
 - All 108 automated tests passed, including passive SVG markup, file presence, search, data validation and dairy matching. No private family data was changed.
+
+## Specific symbols, inline selection and compact phone grid · 2026-12-10
+
+- Added nine original SVGs in the shared style: tomato paste, paprika powder, orange/apple/mango juice, cola, oat/almond/soy milk. Matching rules precede generic tomato/apple/pepper/milk rules. Catalog count: 352. Asset licensing and source credits updated.
+- Symbol picker is directly visible under the aisle field in article editing. There is no separate symbol-open button or hidden submenu. The article name prefilters the initial results and updates on article name changes.
+- Pending quick quantity selection now adds the item immediately using the chosen amount/unit, clears the composer and refocuses it. Already-added item quantity edits retain their previous behavior.
+- Isolated browser demo: typing Eier then tapping 12 Stück produces one 12-piece entry, empty text field and focused input. Last symbol remains with a green outline and no check mark until the first next character. Typing Milch and tapping 250 ml also adds directly.
+- Responsive browser at 390px with menu hidden: four columns, 12px main side padding and no horizontal overflow. At 320px: three columns, no horizontal overflow. Open side menu reduces the available column count naturally. Desktop/iPad tile width rules are retained.
+- New artwork reviewed as a rendered strip. All 109 automated tests and syntax checks passed. No production family records changed during these tests.

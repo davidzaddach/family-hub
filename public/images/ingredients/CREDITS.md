@@ -31,3 +31,5 @@ Standard file → catalog source:
 - tomato.svg → 1F345.svg
 
 Family Hub additions in the same visual system: yogurt.svg, yogurt-fruit.svg, creme.svg, quark.svg, cup.svg, pumpkin.svg, seeds.svg, broth.svg, curry.svg, flour.svg. These additions are also licensed CC BY-SA 4.0.
+
+Additional Family Hub original drawings, also CC BY-SA 4.0: tomato-paste.svg, paprika-powder.svg, orange-juice.svg, apple-juice.svg, mango-juice.svg, cola.svg, oat-milk.svg, almond-milk.svg, soy-milk.svg.
