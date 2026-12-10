@@ -102,3 +102,5 @@ body.dark .hero{background:#363636}body.dark .menu-peek .sidebar{background:rgba
 .recipe-add-options .recipe-file-option{display:block;width:100%;margin:0;text-align:left;border:0;background:transparent;cursor:pointer;font-weight:400}.recipe-add-options .recipe-file-option:hover{background:var(--soft)}
 .has-running-timer .sidebar-bottom{padding-bottom:65px}
 .ingredient-compound{-webkit-hyphens:manual;hyphens:manual}
+
+.article-symbol-field{position:relative;margin:14px 0 8px}.article-symbol-field>.field-label{position:absolute;top:14px;left:0;font-weight:600;font-size:14px}.article-symbol-field .symbol-editor-tools{margin:0}.article-symbol-field .symbol-picker{margin-top:10px}
