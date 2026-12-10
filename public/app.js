@@ -87,7 +87,7 @@
   function image(r,cls){return '<img class="'+(cls||'recipe-photo')+'" src="'+E(C.recipeImage(r))+'" '+(r.photoKey?'data-photo-key="'+E(r.photoKey)+'"':'')+' alt="'+E(r.title)+'" decoding="async">';}
   function amount(s){var values=C.quantities(s);return values.map(function(q){return ((q.amount===null&&values.length>1?'nach Bedarf':C.amount(q.amount))+(q.unit?' '+q.unit:'')).trim();}).filter(Boolean).join(' + ');}
   function sources(s){var names=[];(s.sources||[]).forEach(function(source){var r=recipe(source.recipeId),name=r?r.title:source.title;if(names.indexOf(name)===-1)names.push(name);});return names.join(' · ');}
-  function icon(s){var known=C.ingredientIcon(s.name);if(known==='generic'&&s.name){var initials=C.ingredientInitials(s.name);return '<svg class="ingredient-icon ingredient-initials" viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="15" width="70" height="70" rx="22" fill="#e1e9df"/><text x="50" y="61" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="30" fill="#496b57">'+E(initials)+'</text></svg>';}return '<img class="ingredient-icon" src="/images/ingredients/'+known+'.svg" alt="">';}
+  function icon(s){return '<img class="ingredient-icon" src="/images/ingredients/'+C.ingredientIcon(s.name)+'.svg" alt="">';}
   function layout(content){
     var oldMain=app.querySelector('.main'),savedScroll=oldMain&&lastRenderedTab===tab?oldMain.scrollTop:0;
     var nav='';navigation.forEach(function(n){nav+=btn('<span class="nav-symbol" aria-hidden="true">'+n[1]+'</span>'+n[2],'nav',tab===n[0]?'active':'','data-tab="'+n[0]+'" '+(tab===n[0]?'aria-current="page"':''));});
