@@ -104,3 +104,9 @@ body.dark .hero{background:#363636}body.dark .menu-peek .sidebar{background:rgba
 .ingredient-compound{-webkit-hyphens:manual;hyphens:manual}
 
 .article-symbol-field{position:relative;margin:14px 0 8px}.article-symbol-field>.field-label{position:absolute;top:14px;left:0;font-weight:600;font-size:14px}.article-symbol-field .symbol-editor-tools{margin:0}.article-symbol-field .symbol-picker{margin-top:10px}
+
+.proposal-review{z-index:45}.proposal-review .modal{max-width:480px}.proposal-review li{margin:8px 0}.proposal-review h2{font-size:21px}
+
+.recipe-card-body{min-width:0}.recipe-title,.recipe-dialog #modal-title,.meal-option strong,.plan-title{overflow-wrap:break-word;word-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+
+.composer-preview.retained:disabled{opacity:1}

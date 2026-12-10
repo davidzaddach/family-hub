@@ -179,3 +179,12 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Browser: new recipe basis defaults Pro Portion; Gesamt selectable; manual syllable break for Paprikapulver present and tile content fits at its scaled size.
 - Browser: three-minute timer remains visible at lower left after navigation, opens timer page and disappears on pause. Native PDF/image picker opens directly from recipe plus menu, without the prior intermediate modal.
 - Frontend syntax checks and full automated suite passed (106 tests); ES5 compatibility includes the new catalog module. Old iPad hardware was not directly available for this validation.
+
+## Catalog expansion and quick entry · 2026-12-10
+
+- Catalog expanded to 333 SVGs in one OpenMoji style, including 12 searchable bottle choices and broader household, clothing, garden and animal objects. Seven bottle-body color adaptations are documented in the bundled ADAPTATIONS.md under CC BY-SA 4.0. Existing defaults and saved assignments remain unchanged. The catalog area dropdown was removed; article aisle selection is retained.
+- Browser: bottle search shows the new previews; catalog search has no area selector. All 333 SVG assets pass the passive-markup and presence checks.
+- Proposed import defaults now use a custom in-app confirmation with Back and Accept controls, focus trapping and preserved form values. The native browser origin heading is absent from this confirmation. Other existing image/OCR/delete confirmations are unaffected.
+- Browser: long recipe title renders fully at 14 px in a 220 px card, short title remains 23 px, no horizontal overflow. Font fitting is capped at a readable minimum and permits extra height for unusually long names.
+- Browser: eggs offer 6, 10, 12 and 24 pieces; icon stays after adding and selecting 10, then changes to milk only on typing the next ingredient. Tests preserve mass/volume suggestions and avoid treating egg noodles as eggs.
+- Syntax/ES5 checks and all 107 automated tests pass. Production family data was not modified by these UI tests.

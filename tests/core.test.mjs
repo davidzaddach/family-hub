@@ -100,3 +100,5 @@ test('specific ingredient icons recognize descriptions and keep seeds distinct f
 });
 test('unknown ingredient initials are stable and handle German names',()=>{assert.equal(C.ingredientInitials('Tamarindenpaste'),'TA');assert.equal(C.ingredientInitials('Rote Linsen'),'RL');assert.equal(C.ingredientInitials('Ätherisches Öl'),'ÄÖ');});
 test('hour-only event end times default to zero minutes without accepting invalid times',()=>{for(const [input,output] of [['18','18:00'],['8','08:00'],['0','00:00'],['18:35','18:35'],['24',''],['18:99',''],['18abc',''],['','']])assert.equal(C.normalizeEventTime(input),output);});
+
+test('egg piece suggestions use common carton sizes and retain other quantity units',()=>{for(const name of ['Ei','Eier','Bio Eier','Eier Größe M'])assert.deepEqual(C.quickAmounts(name,'Stück'),[6,10,12,24]);assert.deepEqual(C.quickAmounts('Eier','g'),[100,250,500,1000]);assert.deepEqual(C.quickAmounts('Eiernudeln','Stück'),[1,2,3,4,6]);});
