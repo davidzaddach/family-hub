@@ -137,3 +137,7 @@ body.dark .hero{background:#363636}body.dark .menu-peek .sidebar{background:rgba
 .mini-nav-button .ui-icon{width:19px;height:19px}
 
 .optional-extra-group{border-top:1px solid var(--line);margin-top:20px;padding-top:8px}.optional-extra-group textarea{min-height:110px}
+
+#r-ingredients,#r-optional-ingredients,.optional-group-ingredients{overflow-y:hidden;resize:none}
+#optional-ingredients-editor{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+.sidebar .nav{padding-bottom:85px}

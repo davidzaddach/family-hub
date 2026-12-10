@@ -250,3 +250,11 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Lokaler Browsertest: zwei Gruppen eingegeben, gespeichert, im Rezept geprüft und im Editor erneut geöffnet. Beide Titel und Zutaten erhalten.
 - Eigene Schalotten- und Thymiansymbole im selben SVG-Stil; Zweig/Stiel als Mengen-Einheit erkannt. 358 Katalogeinträge.
 - Gezielte private Rezeptkorrektur: Olivenöl unter benannter optionaler Überschrift, ohne andere Daten zu ersetzen.
+
+## 2026-12-10 · Mitwachsende Zutatenfelder und kurze Timer
+
+- Zutatenfelder wachsen nach Eingabe, Import und beim Öffnen/Einblenden mit ihrer Textlänge. Browser: 18 Zeilen, Inhaltshöhe und Feldhöhe beide 454 px, keine innere Scrollleiste. Erster optionaler Bereich mit 20 px Abstand/Padding und 1 px Trennlinie.
+- Timerwahl öffnet erst nach 350 ms Halten; kurzes Tippen pausiert/setzt fort, ohne Popup. Unter einer Minute Zehnerschritte, unter zehn Sekunden Einzelschritte, bis null; null setzt auf den Symbolbutton zurück, ohne Alarm/Start.
+- Touch/Maus/Tastatur sowie Grenzwerte 60→50, 10→9, 1→0 und Gegenrichtung getestet. Abbruch räumt Halte- und Randtimer auf.
+- Überlagerter Menü-Fußtext entfernt, Platz für den kleinen Timer reserviert.
+- Syntaxprüfung und 121 Tests bestanden; Browserprüfung von Feldwachstum, Trennung, kurzem Tippen und freiem Menübereich.
