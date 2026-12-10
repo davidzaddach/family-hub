@@ -34,6 +34,8 @@ Lokale Vorschau: http://127.0.0.1:4173 . Alternativ `Family-Hub-starten.command`
 - Instagram: öffentliche Rezeptbeschreibungen nur, sofern Instagram sie bereitstellt. Ein reiner Körbchen-Teilen-Link enthält eventuell nur Titel/Bild und ersetzt keinen vollständigen Export.
 - Bibliotheksdateien sind mit Lizenzhinweisen eingecheckt; nach `npm ci` reproduzierbar mit `npm run build:imports` aktualisieren.
 
+Importierte Nährwerte (Brennwert/Kalorien, Kohlenhydrate, Fett, Eiweiß) behalten ihre angegebene Bezugsgröße. Es werden keine fehlenden Werte berechnet; Angaben lassen sich im Rezepteditor ändern und sind in Datensicherungen enthalten.
+
 ## Sicherheit und Deployment
 
 Siehe [Deployment](docs/DEPLOYMENT.md), [Dienstkonto](docs/SERVICE-ACCOUNT.md) und [Architektur](docs/ARCHITECTURE.md). Echte Konfigurationen, Tokens, private Schlüssel, Datenbankexporte und Familienbackups gehören nicht in Git. Geheimnisse ausschließlich als Worker-Secrets speichern. Die `.gitignore` schließt lokale Konfigurationen und übliche Credential-Dateien aus; das ersetzt keine Prüfung vor jedem Upload.

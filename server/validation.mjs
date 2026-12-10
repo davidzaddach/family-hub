@@ -10,9 +10,10 @@ const recipeVisuals=r=>photoCredit(r.photoCredit)&&(r.tags===undefined||(Array.i
 const provenance=i=>i.sources===undefined||(Array.isArray(i.sources)&&i.sources.length<=730&&i.sources.every(s=>s&&id(s.recipeId)&&nonempty(s.title)&&quantity(s.amount)&&text(s.unit,30)&&(s.date===undefined||date(s.date))));
 const aisles=['Obst und Gemüse','Brot und Gebäck','Fleisch und Fisch','Milch und Käse','Getreideprodukte','Fertig- und Tiefkühlprodukte','Zutaten und Gewürze','Snacks und Süßwaren','Getränke','Haushalt','Pflege und Gesundheit','Tierbedarf','Baumarkt und Garten','Eigene Artikel'];
 const shoppingDetails=i=>(i.aisle===undefined||aisles.includes(i.aisle))&&(i.quantities===undefined||(Array.isArray(i.quantities)&&i.quantities.length>0&&i.quantities.length<=20&&i.quantities.every(q=>q&&quantity(q.amount)&&text(q.unit,30))&&i.quantities[0].amount===i.amount&&i.quantities[0].unit===i.unit));
+const validNutrition=n=>n===undefined||n&&typeof n==='object'&&!Array.isArray(n)&&Object.keys(n).every(k=>['basis','energy','carbohydrates','fat','protein'].includes(k)&&text(n[k],120));
 export function validState(s){
   if(!s||typeof s!=='object'||Array.isArray(s))return false;
-  if(!collection(s.recipes,200,r=>r&&recipeVisuals(r)&&id(r.id)&&nonempty(r.title)&&number(r.minutes,1440)&&number(r.servings,50)&&text(r.category,60)&&nonempty(r.steps,12000)&&Array.isArray(r.ingredients)&&r.ingredients.length>0&&r.ingredients.length<=100&&r.ingredients.every(i=>i&&nonempty(i.name)&&text(i.unit,30)&&quantity(i.amount))))return false;
+  if(!collection(s.recipes,200,r=>r&&validNutrition(r.nutrition)&&recipeVisuals(r)&&id(r.id)&&nonempty(r.title)&&number(r.minutes,1440)&&number(r.servings,50)&&text(r.category,60)&&nonempty(r.steps,12000)&&Array.isArray(r.ingredients)&&r.ingredients.length>0&&r.ingredients.length<=100&&r.ingredients.every(i=>i&&nonempty(i.name)&&text(i.unit,30)&&quantity(i.amount))))return false;
   if(!s.meals||typeof s.meals!=='object'||Array.isArray(s.meals)||Object.keys(s.meals).length>730)return false;
   if(!Object.entries(s.meals).every(([d,r])=>date(d)&&s.recipes.some(x=>x.id===r)))return false;
   if(!collection(s.shopping,500,i=>i&&shoppingDetails(i)&&provenance(i)&&id(i.id)&&nonempty(i.name)&&text(i.unit,30)&&quantity(i.amount)&&typeof i.checked==='boolean'))return false;

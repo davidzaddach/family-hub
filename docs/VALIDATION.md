@@ -151,3 +151,11 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Production URL route: a public structured recipe page from Einfach Backen yielded ingredient data, steps and original photo in the editor. Test drafts were not saved to family state.
 - OCR remains heuristic: source omissions, uncertain serving counts, text recognition and photo boundaries require review. The old iPad is a viewer; file import requires a modern browser. Safari on macOS and iPhone still need user verification.
 - Source recipe screenshots and test files stay outside the repository. No new cloud credentials, OCR service or R2 bucket.
+
+## 2026-12-10: Tile fitting, recipe focus views and nutrition
+
+- 89 automated tests plus syntax/ES5 checks pass. Nutrition tests cover structured URL data, PDF/OCR text, source basis/units, zero values, backup validation and retention on portion scaling.
+- Browser: synthetic long German ingredient names hyphenate, and icon/name/amount fit within all 12 shopping/recipe tiles checked by DOM measurements. Tile fitting retains the largest fitting size; fixture data is outside the repository.
+- Browser: separate ingredients/preparation focus buttons use only the recipe dialog, hide the other section/photo and return to normal view. Collapse and ingredient selection remain separate actions.
+- Browser: imported source text populated the optional editor fields with energy, carbohydrate, fat, protein and per-portion basis. No synthetic recipe was saved to family state.
+- Nutrition values are source statements, not calculated estimates. They do not change with recipe portion controls. Old recipes without nutrition stay valid. Real iPad text wrapping still needs user verification.
