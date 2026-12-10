@@ -212,3 +212,10 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Last-item caption is separate from quick-quantity controls and lives directly below the retained composer icon. It remains visible after blur and quantity-panel dismissal and clears when the next ingredient is typed.
 - Isolated browser: all four reported ingredients resolve correctly, Erdbeeren uses the catalog icon, an unknown Testartikel retains its name after leaving the input, and the name clears on first next character. At 390px, a longer generic name remains readable with no horizontal overflow.
 - All 111 automated tests and syntax checks passed; no production family records changed in these tests.
+
+## Tile provenance hierarchy and pointer navigation · 2026-12-10
+
+- Shopping tiles show recipe provenance before the icon/name/quantity, in muted 10px scaled type, capped at two lines (25px at full scale). Existing recipe-reference visibility control remains functional. Quantity is 12px vs ingredient name 14px; recipe-detail quantity is 11px vs name 13px.
+- Pointer/touch navigation removes the transient global focus outline and tap highlight from full/compact menu entries. Keyboard Tab navigation retains an explicit visible outline via input-modality tracking, including legacy Safari-compatible code.
+- Isolated browser: recipe ingredients added to shopping show the expected DOM/visual order, two-line provenance cap and smaller quantities. Tab focus is visible; subsequent pointer navigation clears the keyboard-focus class. No production family data changed.
+- All 111 automated tests, syntax checks and diff whitespace checks pass.
