@@ -17,7 +17,7 @@ export function recipeLayout({data,width,height}){
 }
 export function cleanRecipeText(text){
  const lines=text.replace(/\r/g,'').split('\n').map(l=>l.trim().replace(/^(\d+(?:[.,]\d+)?)\s*(kg|mg|ml|g|l)(?=[A-ZÄÖÜ])/,'$1 $2 ')).filter(Boolean);let start=lines.findIndex(l=>/^(zutaten|ingredients)\b/i.test(l));
- if(start<0){const first=lines.findIndex((l,i)=>i>0&&/^\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|EL|TL)\b/i.test(l));if(first>=0){lines.splice(first,0,'Zutaten');start=first;}else return lines.join('\n');}
+ if(start<0){const first=lines.findIndex((l,i)=>i>0&&/^(?:(?:min|max)\.?\s*)?\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|EL|TL)\b/i.test(l));if(first>=0){lines.splice(first,0,'Zutaten');start=first;}else return lines.join('\n');}
  const numbered=lines.findIndex((l,i)=>i>start&&/^1\s*[.)]\s*\S/.test(l));
  if(numbered>=0&&!lines.slice(start,numbered).some(l=>/^(zubereitung|anleitung|method)/i.test(l)))lines.splice(numbered,0,'Zubereitung');
  const notes=lines.findIndex((l,i)=>i>start&&/^(notizen|notes)\s*:/i.test(l));if(notes>=0)lines.splice(notes);

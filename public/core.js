@@ -32,7 +32,7 @@
   function mergeSources(a,b) {
     var result=clone(a||[]);
     (b||[]).forEach(function(source){
-      var old=result.filter(function(x){return x.recipeId===source.recipeId&&String(x.date||'')===String(source.date||'')&&unitKey(x.unit)===unitKey(source.unit)&&(x.amount===null)===(source.amount===null);})[0];
+      var old=result.filter(function(x){return x.recipeId===source.recipeId&&String(x.date||'')===String(source.date||'')&&unitKey(x.unit)===unitKey(source.unit)&&(x.amount===null)===(source.amount===null)&&quantityKind(x.amount)===quantityKind(source.amount);})[0];
       if(old){old.amount=old.amount===null?null:addAmount(old.amount,source.amount);old.title=source.title;}
       else result.push(clone(source));
     });return result;
@@ -77,7 +77,7 @@
   function quantities(item){return clone(item.quantities&&item.quantities.length?item.quantities:[{amount:item.amount,unit:item.unit||''}]);}
   function mergeQuantities(a,b){
     var result=[];
-    a.concat(b).forEach(function(q){var info=unitInfo(q.unit),old=result.filter(function(x){return unitKey(x.unit)===unitKey(q.unit)&&(x.amount===null)===(q.amount===null);})[0];
+    a.concat(b).forEach(function(q){var info=unitInfo(q.unit),old=result.filter(function(x){return unitKey(x.unit)===unitKey(q.unit)&&(x.amount===null)===(q.amount===null)&&quantityKind(x.amount)===quantityKind(q.amount);})[0];
       if(old)old.amount=old.amount===null?null:addAmount(old.amount,q.amount);
       else result.push({amount:q.amount,unit:info[0]});
     });return result;
@@ -89,7 +89,7 @@
   }
   function consolidateShopping(items){
     var result=[];
-    items.forEach(function(original){quantities(original).forEach(function(q,index){var item=clone(original);item.name=articleName(item.name);item.amount=q.amount;item.unit=q.unit;delete item.quantities;if(index)item.id=id();if(original.quantities&&original.quantities.length>1)item.sources=(original.sources||[]).filter(function(source){return unitKey(source.unit)===unitKey(q.unit)&&(source.amount===null)===(q.amount===null);});var existing=result.filter(function(s){return sameShopping(s,item);})[0];
+    items.forEach(function(original){quantities(original).forEach(function(q,index){var item=clone(original);item.name=articleName(item.name);item.amount=q.amount;item.unit=q.unit;delete item.quantities;if(index)item.id=id();if(original.quantities&&original.quantities.length>1)item.sources=(original.sources||[]).filter(function(source){return unitKey(source.unit)===unitKey(q.unit)&&(source.amount===null)===(q.amount===null)&&quantityKind(source.amount)===quantityKind(q.amount);});var existing=result.filter(function(s){return sameShopping(s,item);})[0];
       if(!existing){result.push(clone(item));return;}
       if(existing.checked&&!item.checked){var keepId=existing.id,replacement=clone(item);Object.keys(existing).forEach(function(k){delete existing[k];});Object.keys(replacement).forEach(function(k){existing[k]=replacement[k];});existing.id=keepId;}
       else if(existing.checked===item.checked){setQuantities(existing,mergeQuantities(quantities(existing),quantities(item)));existing.sources=mergeSources(existing.sources,item.sources);}
@@ -113,7 +113,7 @@
   }
   function changeLastAddition(state,last,amount,unit){
     var next=clone(state),index=-1;next.shopping.forEach(function(i,j){if(i.id===last.id)index=j;});if(index<0||next.shopping[index].checked)return null;
-    var item=next.shopping[index],values=quantities(item),found=false;values.forEach(function(q){if(!found&&typeof q.amount==='number'&&unitKey(q.unit)===unitKey(last.unit)&&q.amount>=last.amount){q.amount=Math.round((q.amount-last.amount)*1000)/1000;found=true;}});if(!found)return null;values=values.filter(function(q){return q.amount===null||q.amount>0;});if(values.length)setQuantities(item,values);else next.shopping.splice(index,1);
+    var item=next.shopping[index],values=quantities(item),found=false;values.forEach(function(q){if(!found&&typeof q.amount==='number'&&unitKey(q.unit)===unitKey(last.unit)&&q.amount>=last.amount){q.amount=Math.round((q.amount-last.amount)*1000)/1000;found=true;}});if(!found)return null;values=values.filter(function(q){return q.amount===null||!!amountBounds(q.amount);});if(values.length)setQuantities(item,values);else next.shopping.splice(index,1);
     next=addShopping(next,[{name:last.name,amount:amount,unit:unit,sources:[]}]);return next;
   }
   function recipeIngredients(r,indices,date) {
@@ -158,11 +158,12 @@
   function monthStart(s){return s.slice(0,8)+'01';}
   function shiftMonth(s,n){var d=parseDay(monthStart(s));d.setMonth(d.getMonth()+n);return day(d);}
   function monthDays(s){var first=monthStart(s),start=monday(first),next=shiftMonth(first,1),days=[],date=start;while(date<next||days.length%7!==0){days.push(date);date=addDays(date,1);}return days;}
-  function amountBounds(v){if(typeof v==='number'&&isFinite(v)&&v>0&&v<=1000000)return [v,v];if(typeof v!=='string')return null;var m=v.match(/^(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)$/);if(!m)return null;var a=+m[1].replace(',','.'),b=+m[2].replace(',','.');return a>0&&b>=a&&b<=1000000?[a,b]:null;}
+  function quantityKind(v){var m=typeof v==='string'&&v.match(/^(min|max)\.?\s*/i);return m?m[1].toLowerCase():'';}
+  function amountBounds(v){if(typeof v==='number'&&isFinite(v)&&v>0&&v<=1000000)return [v,v];if(typeof v!=='string')return null;var limit=v.match(/^(min|max)\.?\s*(\d+(?:[.,]\d+)?)$/i);if(limit){var n=+limit[2].replace(',','.');return n>0&&n<=1000000?[n,n]:null;}var m=v.match(/^(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)$/);if(!m)return null;var a=+m[1].replace(',','.'),b=+m[2].replace(',','.');return a>0&&b>=a&&b<=1000000?[a,b]:null;}
   function amountValue(a,b){a=Math.round(a*1000)/1000;b=Math.round(b*1000)/1000;return a===b?a:String(a)+'–'+String(b);}
-  function addAmount(a,b){if(a===null||b===null)return null;var x=amountBounds(a),y=amountBounds(b);return amountValue(x[0]+y[0],x[1]+y[1]);}
-  function scaleAmount(a,f){if(a===null)return null;var x=amountBounds(a);return amountValue(x[0]*f,x[1]*f);}
-  function amount(n){if(n===null||n===undefined)return '';var x=amountBounds(n);return x?String(amountValue(x[0],x[1])).replace(/\./g,','):'';}
+  function addAmount(a,b){if(a===null||b===null)return null;var x=amountBounds(a),y=amountBounds(b);var value=amountValue(x[0]+y[0],x[1]+y[1]);return quantityKind(a)?quantityKind(a)+'. '+value:value;}
+  function scaleAmount(a,f){if(a===null)return null;var x=amountBounds(a);var value=amountValue(x[0]*f,x[1]*f);return quantityKind(a)?quantityKind(a)+'. '+value:value;}
+  function amount(n){if(n===null||n===undefined)return '';var x=amountBounds(n);return x?(quantityKind(n)?quantityKind(n)+'. ':'')+String(amountValue(x[0],x[1])).replace(/\./g,','):'';}
   function resetTimer(timer){var duration=typeof timer.total==='number'&&timer.total>0?timer.total:600;return {end:0,left:duration,total:duration,running:false,alarmed:false};}
   function popularFilters(categories,recipes,usage){return categories.map(function(name,index){var count=recipes.filter(function(r){return tags(r).some(function(t){return normalize(t)===normalize(name);})||r.ingredients.some(function(i){return normalize(i.name)===normalize(name);});}).length;return {name:name,index:index,count:count,uses:Number(usage['tag:'+normalize(name)])||0};}).sort(function(a,b){if(a.name==='Alle')return -1;if(b.name==='Alle')return 1;return b.uses-a.uses||b.count-a.count||a.index-b.index;}).map(function(x){return x.name;});}
   function scaleRecipe(recipe,servings){var result=clone(recipe),factor=servings/recipe.servings;result.servings=servings;result.ingredients.forEach(function(item){if(item.amount!==null)item.amount=scaleAmount(item.amount,factor);});return result;}
