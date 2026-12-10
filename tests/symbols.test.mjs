@@ -7,7 +7,7 @@ import '../public/transfer.js';
 import {validState} from '../server/validation.mjs';
 const S=globalThis.HubSymbols,C=globalThis.HubCore,T=globalThis.HubTransfer;
 test('catalog search supports German names, aliases, accents and category filters',()=>{
- assert.equal(S.entries.length,353);assert.equal(new Set(S.entries.map(x=>x.id)).size,S.entries.length);
+ assert.equal(S.entries.length,356);assert.equal(new Set(S.entries.map(x=>x.id)).size,S.entries.length);
  for(const term of ['Ingwer','Käse','Kaese','Baumkuchen','Gemüsebrühe','Seife','Öl','Balsamicocreme','Flasche','Schaufel','Batterie','Pflaster','Joghurt','Becher','Crème fraîche','Creme fraiche']){
   assert.ok(S.search(term).length,term);
  }
@@ -32,3 +32,8 @@ test('both validators reject invalid, duplicate, excessive or unsafe symbol assi
 });
 
 test('automatic catalog lookup handles exact German names and common plurals without guessing unknown ingredients',()=>{assert.equal(S.automatic('Erdbeeren'),'1F353');assert.equal(S.automatic('Heidelbeeren'),'1FAD0');assert.equal(S.automatic('Frische Birnen'),'1F350');assert.equal(S.automatic('Zahnbürsten'),'1FAA5');assert.equal(S.automatic('Unbekannte Zutat'),'');assert.equal(S.automatic(''),'');});
+test('imported ingredient labels resolve specific icons rather than fallback',()=>{
+ for(const [name,expected] of [['Olivenöl, für Süßkartoffel-Topping','oil'],['Salatgurke','cucumber'],['Sojasoße','soy-sauce'],['Sojasauce','soy-sauce'],['Pflanzenöl','oil'],['Tiefkühlerbsen','peas'],['Sojasprossen','sprouts'],['Kichererbsen','chickpeas'],['Gouda, gerieben','cheese'],['Reis, vom Vortag','rice'],['Brötchen','rolls']])assert.equal(C.ingredientIcon(name),expected,name);
+});
+
+test('same illustration does not merge cucumber article identities',()=>{assert.notEqual(C.itemKey('Salatgurke'),C.itemKey('Gurke'));assert.equal(C.ingredientIcon('Salatgurke'),C.ingredientIcon('Gurke'));});

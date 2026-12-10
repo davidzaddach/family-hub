@@ -9,3 +9,5 @@ Family Hub original additions, also CC BY-SA 4.0: fh-yogurt.svg, fh-yogurt-fruit
 Additional Family Hub original drawings, also CC BY-SA 4.0: tomato-paste.svg, paprika-powder.svg, orange-juice.svg, apple-juice.svg, mango-juice.svg, cola.svg, oat-milk.svg, almond-milk.svg, soy-milk.svg.
 
 fh-ham-cubes.svg: original Family Hub drawing, CC BY-SA 4.0.
+
+Reis (1F35A.svg) replaced with Family Hub original grain artwork. FH-rolls.svg, FH-soy-sauce.svg and FH-sprouts.svg are Family Hub originals. All CC BY-SA 4.0.

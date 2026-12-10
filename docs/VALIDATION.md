@@ -234,3 +234,12 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Mini-Menü: nur die umgebende Fläche transparent, ursprüngliche Buttonflächen und aktive Markierung wiederhergestellt. Im Browser per Screenshot und berechneten Farben bestätigt.
 - Einheitliche SVG-Menüsymbole: Haus, Rezeptbuch, Teller mit Besteck, Einkaufskorb, Kalender, Wecker und Sicherung.
 - Syntaxprüfung und 116 Tests bestanden.
+
+## 2026-12-10 · Rezeptimport und Zutatensymbole
+
+- Nummerierte Quellschritte werden bei der Anzeige von ihrer mitgelieferten Nummer befreit, damit die nummerierte Liste jeden Schritt nur einmal zählt.
+- Spezifische Symbole für Sojasoße, Pflanzenöl, Erbsen, Sprossen und Kichererbsen; Reis als einzelne Körner, Brötchen als mehrere Brötchen. Katalog umfasst 356 Einträge.
+- Optionaler HTTPS-Quellenlink unter der Zubereitung, bleibt beim Bearbeiten erhalten und wird bei Sicherung und serverseitig validiert.
+- Privater Probeimport: drei Schritte ohne doppelte Nummern, alle elf Zutatensymbole im Produktionsbrowser geladen. Privater Folgeimport mit korrigierten Originalmengen und Bild in D1 bestätigt. Keine Nutzerexporte oder Rezeptbilder im Repository.
+
+- Produktion: Kumpir-Originalbild geladen, Quellenlink unter Zubereitung bestätigt, Salatgurke/Kichererbsen/Gouda mit den passenden SVGs. Artikelidentitäten Gurke und Salatgurke bleiben getrennt. 118 Tests bestanden.

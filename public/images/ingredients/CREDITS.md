@@ -35,3 +35,6 @@ Family Hub additions in the same visual system: yogurt.svg, yogurt-fruit.svg, cr
 Additional Family Hub original drawings, also CC BY-SA 4.0: tomato-paste.svg, paprika-powder.svg, orange-juice.svg, apple-juice.svg, mango-juice.svg, cola.svg, oat-milk.svg, almond-milk.svg, soy-milk.svg.
 
 Additional defaults: mandarin.svg → OpenMoji 1F34A.svg; water.svg → E0CB.svg; chocolate.svg → 1F36B.svg. ham-cubes.svg is original Family Hub artwork, CC BY-SA 4.0.
+
+Revised rice.svg and catalog 1F35A.svg; new rolls.svg, sprouts.svg, soy-sauce.svg and FH catalog counterparts: original Family Hub artwork, CC BY-SA 4.0. peas.svg uses OpenMoji 1FADB, CC BY-SA 4.0.
+chickpeas.svg: original Family Hub artwork, CC BY-SA 4.0.
