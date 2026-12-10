@@ -1,3 +1,4 @@
+import '../public/symbols.js';
 const text=(v,max=120)=>typeof v==='string'&&v.length<=max;
 const nonempty=(v,max=120)=>text(v,max)&&v.trim().length>0;
 const number=(v,max)=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=max;
@@ -13,7 +14,7 @@ const shoppingDetails=i=>(i.aisle===undefined||aisles.includes(i.aisle))&&(i.qua
 const validNutrition=n=>n===undefined||n&&typeof n==='object'&&!Array.isArray(n)&&Object.keys(n).every(k=>['basis','energy','carbohydrates','fat','protein'].includes(k)&&text(n[k],120));
 function validEventEnd(e){if(e.allDay!==undefined&&typeof e.allDay!=='boolean'||e.endDate!==undefined&&(!date(e.endDate)||e.endDate<e.date))return false;if(e.allDay)return !!e.endDate&&e.endDate>e.date&&e.endTime===undefined;var clock=e.endTime===undefined||typeof e.endTime==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(e.endTime);if(!clock)return false;if(e.endDate&&e.endDate>e.date)return !!e.endTime;return e.endTime===undefined||e.endTime>e.time;}
 export function validState(s){
-  if(!s||typeof s!=='object'||Array.isArray(s))return false;
+  if(!s||typeof s!=='object'||Array.isArray(s)||!globalThis.HubSymbols.valid(s.ingredientSymbols))return false;
   if(!collection(s.recipes,200,r=>r&&validNutrition(r.nutrition)&&recipeVisuals(r)&&id(r.id)&&nonempty(r.title)&&number(r.minutes,1440)&&number(r.servings,50)&&text(r.category,60)&&nonempty(r.steps,12000)&&Array.isArray(r.ingredients)&&r.ingredients.length>0&&r.ingredients.length<=100&&r.ingredients.every(i=>i&&nonempty(i.name)&&text(i.unit,30)&&quantity(i.amount)&&(i.optional===undefined||typeof i.optional==='boolean'))))return false;
   if(!s.meals||typeof s.meals!=='object'||Array.isArray(s.meals)||Object.keys(s.meals).length>730)return false;
   if(!Object.entries(s.meals).every(([d,r])=>date(d)&&s.recipes.some(x=>x.id===r)))return false;

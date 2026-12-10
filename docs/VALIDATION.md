@@ -168,3 +168,14 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Calendar: place field is displayed and sent/received through Google; mocked service-account write/read test covers location. No real Google test events were created.
 - Browser: empty day opens new event directly with selected date/title focus; `18` normalizes to `18:00` on blur. Universal start/end dates and all-day checkbox verified. Backend/backup tests cover 18:00 first day -> 15:00 next day and inclusive two-day all-day display with exclusive storage end date.
 - Five local ingredient SVGs added: pumpkin, ginger, seeds, broth, curry. Unknown names render safe text initials; no image inference API or AI binding enabled.
+
+## SVG catalog, compact controls, image nutrition and floating timer · 2026-12-10
+
+- 154 pinned, local OpenMoji SVGs checked for passive SVG markup, duplicate IDs and missing assets; license bundled and credited in picker and README. Existing default symbols unchanged.
+- Shared-state and backup validation rejects unknown IDs, duplicate keys and oversized mappings. Authenticated D1 roundtrip/conflict tests include a symbol assignment. No database migration or secret is needed.
+- Browser, isolated local demo: German search (“Baumkuchen”), preview, selection, save/reload persistence and inline shopping editor selection succeeded. No production family records changed during these checks.
+- Original user-provided two-page screenshot: actual browser OCR populates energy 528 kcal, carbohydrate 44 g, fat 29 g, protein 20 g. The small g is separated from digits rather than becoming a trailing 9. Table row/column extraction tests ensure nutrient metadata does not become ingredient/step text; ordinary quantities such as 20 g butter remain recipe content.
+- Scope of OCR limitation: the screenshot's first paper sheet is detected; secondary sheets in a tall screenshot and wrapped ingredient lines still need review. Separate PDF pages are processed individually. Nutrition basis cannot be proven from unlabeled values; the selector defaults to a marked proposal and asks for confirmation on save.
+- Browser: new recipe basis defaults Pro Portion; Gesamt selectable; manual syllable break for Paprikapulver present and tile content fits at its scaled size.
+- Browser: three-minute timer remains visible at lower left after navigation, opens timer page and disappears on pause. Native PDF/image picker opens directly from recipe plus menu, without the prior intermediate modal.
+- Frontend syntax checks and full automated suite passed (106 tests); ES5 compatibility includes the new catalog module. Old iPad hardware was not directly available for this validation.

@@ -58,3 +58,9 @@ Frontend ohne Build-Schritt: ES5, XHR, Flexbox und lokal ausgelieferte Dateien. 
 ## Bekannte Grenzen
 
 Keine Offline-Schreibwarteschlange, kein verlässliches Hintergrundsignal des Timers, keine Push-Aktualisierung von Google-Terminen und keine getrennten Familienrollen. Alle für die App freigegebenen Nutzer können den gemeinsamen Bestand verwalten. Echte Google-Schreibvorgänge sind automatisiert mit Testantworten geprüft; ein vollständiger realer Schreib-Roundtrip und ein kompletter Foto-Backup-Restore auf den Nutzergeräten bleiben offen. Bestehende echte Termine wurden für Tests nicht verändert.
+
+### Ingredient symbol catalog
+
+The optional “Symbol auswählen” picker bundles 154 OpenMoji SVGs, searchable by German labels, English metadata and ingredient aliases. Existing default SVGs are unchanged. Only explicit choices create `ingredientSymbols` entries keyed by the existing normalized ingredient identity. These are stored in the shared state, covered by compare-and-swap updates, and included in JSON backups. Resetting to “Bisheriges Symbol” removes the override. No family ingredient names are sent to a third-party catalog or AI service. Catalog art is by [OpenMoji](https://openmoji.org/), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); unmodified SVGs, license text and pinned source revision are in `public/images/catalog/openmoji/`. German search labels and aliases are app metadata.
+
+The running timer stays visible at the bottom left across pages; tapping it opens the timer without discarding open edits. PDF/image imports open the system file chooser directly. Image OCR separates common two-column recipe sheets and compact nutrition tables. Imported values still require user review; an unspecified nutrition basis is presented as a proposed “Pro Portion” selection and requires confirmation when saving. Explicit per-100-g/ml values remain available without conversion.

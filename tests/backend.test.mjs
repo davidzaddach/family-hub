@@ -40,7 +40,7 @@ test('authenticated D1 roundtrip, conflict, origin, validation and payload limit
  try {
   const req=(method='GET',body,headers={},path='/api/state')=>new Request('https://hub.example.invalid'+path,{method,headers:{'Cf-Access-Jwt-Assertion':t,'Origin':'https://hub.example.invalid','X-Family-Hub':'1','Content-Type':'application/json',...headers},...(body!==undefined?{body:JSON.stringify(body)}:{})});
   let res=await worker.fetch(req(),env);assert.equal(res.status,200);assert.equal((await res.json()).version,0);
-  const state=globalThis.HubCore.seed('2026-12-09');
+  const state=globalThis.HubCore.seed('2026-12-09');globalThis.HubSymbols.assign(state,'baumkuchen','1F370');
   res=await worker.fetch(req('PUT',{version:0,state}),env);assert.equal(res.status,200);assert.equal((await res.json()).version,1);
   assert.equal((await worker.fetch(req('PUT',{version:0,state}),env)).status,409);
   assert.equal((await worker.fetch(req('PUT',{version:1,state}),env)).status,200);
