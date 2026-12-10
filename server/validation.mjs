@@ -1,7 +1,7 @@
 const text=(v,max=120)=>typeof v==='string'&&v.length<=max;
 const nonempty=(v,max=120)=>text(v,max)&&v.trim().length>0;
 const number=(v,max)=>typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=max;
-const quantity=v=>v===null||number(v,1000000);
+const quantity=v=>{if(v===null||number(v,1000000))return true;if(typeof v!=='string')return false;const m=v.match(/^(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)$/);return !!m&&number(+m[1].replace(',','.'),1000000)&&number(+m[2].replace(',','.'),1000000)&&+m[2].replace(',','.')>=+m[1].replace(',','.');};
 const id=v=>nonempty(v,80)&&/^[a-zA-Z0-9_-]+$/.test(v);
 export function date(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+'T12:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===v;}
 const collection=(v,max,check)=>Array.isArray(v)&&v.length<=max&&v.every(check)&&new Set(v.map(x=>x.id)).size===v.length;
