@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS hub_photos (
+ id TEXT PRIMARY KEY,
+ content_type TEXT NOT NULL,
+ data BLOB NOT NULL
+);
+CREATE TABLE IF NOT EXISTS hub_integrations (
+ id TEXT PRIMARY KEY,
+ data TEXT NOT NULL
+);

@@ -1,0 +1,24 @@
+{
+  "name": "family-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Privater Familienalltag f\u00fcr iPad, iPhone und Mac",
+  "scripts": {
+    "start": "node scripts/preview.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check public/app.js && node --check public/core.js && node --check public/press.js && node --check public/photos.js && node --check scripts/preview.mjs && node --check server/worker.mjs && node --check public/transfer.js && node --check scripts/import-source.mjs && node --check scripts/pdf-text.mjs && node --check scripts/instagram.mjs && node --check server/google.mjs && node --check server/google-service.mjs && node --check server/photos.mjs && node --check server/instagram.mjs && node --check server/images.mjs",
+    "start:lan": "node scripts/preview.mjs --lan"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "acorn": "8.15.0",
+    "fake-indexeddb": "6.2.4"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "pdfjs-dist": "6.5.438"
+  }
+}

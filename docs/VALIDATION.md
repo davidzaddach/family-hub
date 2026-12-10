@@ -1,0 +1,144 @@
+# Aktuelle Abnahme, 10. Dezember 2026
+
+76 automatisierte Tests bestanden. Syntax und ES5-Kompatibilität erfolgreich geprüft. Enthalten: Access-JWT/Origin/Größenprüfung, D1-Versionierung und Fotos, Kalender-Dienstkonto ohne Impersonation, feste Kalenderbindung, Verschlüsselung des alternativen OAuth-Flows, Foto-Backup-Restore mit Rollback, optionale Zutatenmengen und mehrtägige Kalenderbereiche.
+
+Nutzerbestätigt: private Anmeldung am Mac, iPhone und iPad (Chrome/Safari), beidseitige Synchronisation, Google-Kalenderanzeige und automatische Aktualisierung auf dem iPhone. Agentenprüfung: echte Kalenderanzeige im geschützten Cloud-Zugang; keine privaten Termine zu Testzwecken verändert. Separate lokale Testdaten für Listen-, Monats- und Wochendarstellung und unveränderte Einzeltermin-Icongröße.
+
+Noch offen: finaler Homescreen-Icon-/Sitzungstest auf iOS 12, reale Google-Termin-Schreibprobe, vollständiger Backup-/Restore-Durchlauf inklusive Fotos auf Nutzergeräten, Cloud-Unterstützung für allgemeinen URL-/PDF-Import. Kein unabhängiges Sicherheitsaudit und keine vollständige Abnahme aller alten-iPad-Gesten behauptet.
+
+Die nachfolgenden Einträge sind historische Entwicklungsprüfungen; alte Testzahlen und damalige Einschränkungen sind keine aktuelle Statusbeschreibung.
+
+# Prüfergebnisse · 9. Dezember 2026
+
+Aktueller Gesamtstand nach der zweiten Einkaufsüberarbeitung: **27 Tests bestanden**. Die folgenden früheren Abschnitte dokumentieren historische Prüfschritte; der letzte Abschnitt beschreibt die neue Einkaufsbedienung.
+
+## Automatisierte Prüfung
+
+`npm run check` erfolgreich. `npm test`: **8 Tests bestanden, 0 Fehler** auf Node.js 26.
+
+1. Signierte Access-Tokens: gültiges Token erlaubt; falsche Signatur, Aussteller, Audience, Ablauf, zukünftiger Ausstellungszeitpunkt/nbf, nicht freigegebene Adresse und fehlende/malformed Tokens abgewiesen. RSA-Schlüssel werden nur für den Test erzeugt.
+2. Datenmodell: fehlerhafte Datumswerte, ungültige Mengen, doppelte IDs und fehlende Rezeptreferenzen abgewiesen.
+3. Unkonfigurierter Worker liefert 503; nicht angemeldete Anfragen bleiben auch bei Assets gesperrt.
+4. Worker-Datenfluss mit echter lokaler SQLite-Datenbank: leer lesen, erstmalig schreiben, aktualisieren, Konflikte, Herkunftsprüfung, Datenvalidierung, Payload-Grenze und Sicherheitsheader. D1 wird durch einen kleinen SQLite-Adapter nachgebildet; dies ist kein echter Cloudflare-Integrationstest.
+5. Beide Browser-Skripte mit Acorn 8.15.0 als **ES5 classic scripts** geparst.
+6. Wochen-/Datumsrechnung über Jahreswechsel, Schaltjahr und Sommerzeitgrenze.
+7. Einkauf aus Wochenplan: Mengen gleicher Namen/Einheiten zusammengeführt, andere Wochen ausgeschlossen.
+8. HTML-Escaping von nicht vertrauenswürdigem Inhalt.
+
+## Bedienprüfung im modernen integrierten Browser
+
+- Dashboard und Rezeptanzeige sichtbar.
+- Neues Rezept mit Zutaten und Schritten gespeichert und im Wochenplan ausgewählt.
+- Wochenzutaten übernommen: Reis korrekt auf 500 g, Paprika auf 4 Stück addiert.
+- Einkaufsartikel hinzugefügt und vorhandenen Artikel abgehakt.
+- Termin angelegt und im Kalender/Dashboard angezeigt.
+- Küchenmodus blendet Verwaltung aus; Wechsel zurück ist vorgesehen.
+- 5-Minuten-Timer gestartet und pausiert; Anzeige und Preset korrekt. Pausierter Timer blieb nach Neuladen erhalten. Akustisches Signal, Sleep-Wakeup und Ablauf im Hintergrund nicht bestätigt.
+- Helles/dunkles Design geprüft.
+- Layout bei 375 × 812, 768 × 1024 und 1024 × 768 geprüft. Bei den drei Breiten kein horizontaler Seitenüberlauf; Navigationsleiste auf dem Telefon bewusst horizontal scrollbar. Tablet-Hochformat nachgebessert und erneut geprüft.
+- Dekoration hinter Text gelegt und am Telefon erneut angesehen.
+- Browserfehlerprotokoll nach der Prüfung: keine Fehler.
+- Teständerungen über „Über Family Hub → Beispieldaten zurücksetzen“ entfernt. Nur synthetische Ausgangsdaten bleiben.
+
+## Nicht durchgeführt
+
+- Kein echtes iPad/iOS-12-Safari, kein physischer iPhone-Test.
+- Keine Cloudflare-Anmeldung, kein Wrangler-Dry-run oder Deployment, keine Remote-D1-Migration.
+- Keine echte Synchronisierung zwischen Geräten und kein „Mac aus“-Test.
+- Kein abgeschlossener Security-Audit, keine Zusicherung über Access auf alten Browsern.
+- Kein Kalenderprovider-Import, keine Offline-Synchronisation oder zuverlässige Hintergrundalarme.
+
+Das MVP ist damit lokal reviewbar. Produktive Freigabe und echte Familiendaten setzen die Einrichtung und Abnahme nach DEPLOYMENT.md und COMPATIBILITY.md voraus.
+
+## Bedienungs- und Bildupdate nach Nutzerfreigabe
+
+Aktueller Stand: **17 automatisierte Tests bestanden**, einschließlich neuer Prüfungen für einzelne Zutatenauswahl, Rezeptquellen bei Mengenzusammenführung, wiederholte Gerichte mit Datum, Montag-beginnende Monatsraster/Schaltjahre, lokale Bildauswahl, optionale Schemafelder sowie den IndexedDB-Fotospeicher. Die IndexedDB-Prüfung verwendet `fake-indexeddb`; sie bestätigt nicht die reale iOS-Fotomediathek oder Bilddecodierung.
+
+Im modernen Browser geprüft:
+
+- Kategorie „Frühstück“ reduziert auf das passende Rezept; neue Kategorie „Suppe“ wurde mit einem Testrezept angelegt.
+- Rezeptkarte öffnet direkt. Einzelne Zutat Mehl ausgewählt, übernommen und mit Rezeptzuordnung angezeigt.
+- Kachel durch Antippen nach „Erledigt“ verschoben und durch erneutes Antippen wieder geöffnet.
+- Liste bearbeiten und Artikel entfernen funktionieren; Eingabe steht oberhalb.
+- Listen-, Wochen- und Monatskalender umgeschaltet. Testtermin angelegt und im Monatsraster gesehen; anschließend ausschließlich den eigenen Testtermin gelöscht.
+- Neues Testrezept gespeichert, Beispielbild geändert und nach Neuladen wiedergefunden; anschließend ausschließlich dieses Testrezept gelöscht.
+- Planung per Tagesauswahl sichtbar und getestet. Löschen des Testrezepts entfernt dessen Planzuordnung.
+- Timer-Menüpunkt, 5-Minuten-Preset, Start/Pause/Zurücksetzen sowie Menü aus-/einblenden funktionieren.
+- Telefonbreite 375 Pixel: Einkauf und Monatskalender ohne horizontalen Seitenüberlauf; Tabletbreite 768 Pixel ebenfalls geprüft. Wochenkalender ist auf kleinen Geräten bewusst innerhalb seines Bereichs horizontal scrollbar.
+- Alle vier Rezeptfotodateien im Browser vollständig geladen (900 Pixel Bildbreite); keine externen Bildabrufe und keine Browserfehler im Protokoll.
+- Die vom Test hinzugefügten Daten wurden einzeln entfernt; bestehende Nutzerdaten wurden nicht zurückgesetzt.
+
+Grenze der Prüfung: Der automatisierte Dateiauswahldialog des integrierten Browsers lieferte kein nutzbares Filechooser-Ereignis. Deshalb wurde das Auswählen eines eigenen Fotos dort nicht vollständig durchgespielt. IndexedDB-Speichern/Wiederladen und Speicherfehler sind automatisiert geprüft; Auswahl, Komprimierung, Orientierung und Anzeige eines eigenen Fotos müssen zusätzlich auf iPhone/iPad getestet werden. Kein echter iOS-12-Gerätetest, kein Cloud-Deployment und keine Gerätesynchronisierung durchgeführt.
+
+## Kompakte, gruppierte Einkaufsliste
+
+`npm run check` und alle **27 Tests** bestanden. Neue Prüfungen decken Artikelidentität, Dublettenmigration ohne erneutes Addieren bereits gekaufter Mengen, Wiederverwendung erledigter Kacheln, g/kg-Konvertierung und getrennte Mengenarten, alle 14 Einkaufsbereiche, Mengen-/Bereichsvalidierung sowie die Haltegeste ab.
+
+Die Haltegeste ist mit kontrollierter Zeit geprüft: kurzer Klick öffnet keinen Editor; langer Druck öffnet genau einmal und unterdrückt den anschließenden Klick; Bewegung/Scrollen brechen ab; Touch plus synthetische Mausereignisse öffnen nicht doppelt; Rechtsklick/F2 funktionieren. Ein im Browser gefundener Aufruffehler der nativen Timer wurde korrigiert und durch einen eigenen Regressionstest für den korrekten Window-Empfänger abgedeckt.
+
+Moderne Browser-Bedienprüfung:
+
+- Name „Testkarotte“ zeigt sofort das Karottensymbol; unbekannter Testname zeigt das Ersatzsymbol.
+- In der kompakten Eingabe keine Mengen-/Einheitenfelder. Auf 375 Pixel Breite misst die Eingabe 56 Pixel Höhe.
+- Symbol öffnet Dialog; Menge und Einheit eingegeben, gespeichert und in der richtigen Gruppe gesehen.
+- Physisch simulierter 750-ms-Druck öffnet nach der Korrektur den Editor, ohne den Artikel zu erledigen.
+- Menge und Bereich geändert; Kachel in „Eigene Artikel“ wiedergefunden.
+- Erneute Eingabe desselben Namens in Großbuchstaben öffnet die vorhandene Bearbeitung, ohne eine zweite Kachel anzulegen.
+- Umbenennen auf „Brot“ abgefangen; sichtbare Meldung mit Verweis zur vorhandenen Kachel.
+- Erledigten Testartikel erneut eingegeben, über „Wieder auf die Liste“ zurückgeholt und anschließend den eigenen Testartikel gelöscht.
+- Rezeptzutaten testweise übertragen; Gruppierung und Rezeptzuordnung sichtbar. Diese ausschließlich im Test hinzugefügten Artikel danach einzeln wieder entfernt. Bestehende Äpfel/Brot unverändert gelassen.
+- 375- und 768-Pixel-Ansichten ohne horizontalen Seitenüberlauf; keine neuen Browserfehler nach der Timer-Korrektur.
+
+Noch erforderlich: tatsächlicher Touch-Test auf iPhone/iPad, insbesondere Halten gegenüber Scrollen auf Safari unter iOS 12.5.8. Keine Aussage über bereits geprüfte physische Geräte.
+
+## Tageskarten und direkter Kreis-Timer
+
+28 Tests bestanden, einschließlich zusätzlichem Regressionstest für Halten des Timerkreises ohne anschließenden Startklick. Browserprüfung: gesamter Tag öffnet Rezeptgalerie; angeheftetes Menü bleibt nach Seitenauswahl sichtbar; Lösen blendet es aus; Kreis per Tippen gestartet und pausiert; 750-ms-Druck öffnet Minuteneingabe, 12 Minuten übernommen. Kein physischer iPad-Test.
+
+## Symbole und Timer-Auswahl
+
+28 Tests weiterhin bestanden. Browserprüfung: 3-Minuten-Schnellwahl zeigt 03:00; 750-ms-Druck öffnet Auswahl Stunden/Minuten/Sekunden ohne Textmarkierung; zusätzlich 30 Sekunden ausgewählt und 03:30 übernommen. „Rezept ansehen“ im Wochenplan öffnet das zugehörige Rezept. Einkaufsartikel erledigt und wieder geöffnet: sichtbare Speichermeldungen jeweils 0, ursprünglicher Zustand wiederhergestellt. Symbolaktionen behalten zugängliche Namen. Echtes Verhalten der nativen Auswahl auf iOS 12 weiter am Gerät prüfen.
+
+## Reset und Wochenzutaten-Auswahl
+
+31 Tests bestanden: neue Tests für Wiederherstellung der letzten Timerdauer, Zutaten aus ausgewählten Wochentagen und lokale Filterpriorität. Browser: 20 Minuten gewählt, gestartet, Reset ergibt wieder 20:00 und pausierten Zustand. Bei 1024 × 768 liegen alle sieben Tageszeilen innerhalb der Ansicht (Unterkante Wochenkarte ca. 636 Pixel). Dialog enthält vier geplante Gerichte, alle anfangs markiert; eines abgewählt, drei verbleiben markiert. Dialog ohne Datenspeicherung geschlossen. Filter zunächst „Alle“, „Mittagessen“, „Abendessen“, „Vegetarisch“, „Frühstück“. Kein physischer iPad-Test.
+
+## Direkte Zeiträder
+
+Browserprüfung: 2 Stunden, 30 Minuten, 15 Sekunden gewählt, Anzeige 02:30:15. Minutenrad mit Scrollgeste auf 39 bewegt, nach Einrasten Anzeige 02:39:15. Rezept-Tageskarte öffnet Rezept, Stift und leerer Dienstag öffnen jeweils die Galerie. Zurück auf 10 Minuten gestellt; keine Rezept-/Planänderungen gespeichert. Footer entfernt, Design-/Anheftenaktionen neben Menü. Fingerbedienung auf echtem iOS 12 weiterhin durch Nutzer zu prüfen.
+
+## Einzeilige Zeiträder, Portionen und Endzeit
+
+33 Tests bestanden. Neuer Test: Portionsskalierung und Einkaufsquellen übernehmen proportionale Mengen, während das Original unverändert bleibt. Neuer Test: Kalender-Endzeit optional; muss nach Start liegen und eine gültige Uhrzeit sein.
+
+Browser: Rezept von 4 auf 5 Portionen erhöht: Kartoffeln 600→750 g, Paprika 2→2,5 Stück, Feta 200→250 g. Menü enthält zwei Einstellknöpfe, außerhalb nur den Menüknopf. Timerrahmen links/rechts je 32 Pixel bei ausgeblendetem Menü. Alle drei Zeiträder 44 Pixel hoch und ein Wert sichtbar; Scrollgeste stellt Minutenrad von 3 auf 12, Anzeige anschließend 12:00. 3-Minuten-Schnellwahl startet sofort („Tippen zum Pausieren“). Kalenderformular: aktives Feld nach Öffnen `e-title`; optionale Endzeit 19:30 eingegeben, ohne einen Testtermin zu speichern. Weiterhin kein physischer iPad-Test.
+
+## Unabhängiges Scrollen
+
+Browserprüfung mit angeheftetem Menü: rechter Inhaltsbereich von 0 auf 324 Pixel gescrollt, Menüoberkante bleibt bei 0, Seiten-Scrollposition ebenfalls 0. 33 Tests bestehen weiterhin. Echtes iPad-Verhalten beim elastischen Wischen muss am Gerät gegengeprüft werden.
+
+## Timerende
+
+Echten Ein-Sekunden-Countdown im Browser gestartet: Nach Ablauf erscheint die bildschirmfüllende Meldung „Timer fertig!“ mit 00:00 und fokussiertem „Fertig“-Knopf. Bestätigung entfernt die Meldung. Anschließend auf 10 Minuten gestellt und pausiert. Wochensprungknöpfe im Wochenplan: 0. Bestehende 33 Tests und Syntaxprüfung erfolgreich; physischer iPad-/Hintergrundtest weiterhin offen.
+
+## Import/Sicherung und Bedienwünsche, 9. Dezember (aktuell)
+41 Node-Tests erfolgreich, einschließlich ES5-Parsing, Archivvalidierung, Bildsignaturen/fehlenden Fotos, vollständiger Foto-Wiederherstellung mit frischen IDs sowie Rollback bei Foto-/State-Speicherfehlern. URL-Schutz gegen private/Metadata-Ziele und unsichere URLs getestet. Lokaler HTTP-PDF-Import mit synthetischer einseitiger Rezept-PDF erfolgreich. Öffentliche BBC-Good-Food-Rezeptseite lieferte Titel, sechs Zutaten und Zubereitung; URL-Import auch über die reale Browseroberfläche bis zur Vorschau geprüft. PDF-Dateiauswahl führte im Browser ebenfalls zur befüllten Vorschau. Kein Testrezept im Nutzerbestand gespeichert. Sicherungsdialog und Downloadlink im Browser erfolgreich erzeugt. Wiederherstellung über Adaptertests geprüft; bestehende Nutzerdaten für UI-Tests nicht überschrieben.
+
+Plus-Untermenü, Stiftbuttons und Zutaten-Aktion neben Überschrift visuell geprüft. Seitenaktionen liegen rechts in der Titelzeile, leere Wochenplantage haben abweichende Schrift, Dunkelmodus nutzt neutrale Grauflächen. Bestehende Preview-Server wurden für die neuen API-Endpunkte neu gestartet; normale Links bleiben gleich. Geplante spätere Automation pausiert.
+
+### Importbilder / Vorschlagswerte
+44 Tests bestanden, zusätzlich PDF-Text mit eingebettetem JPEG synthetisch erzeugt und die tatsächliche Bildextraktion im Worker geprüft. Schema-Bildquellen und vorgeschlagene vs. vorhandene Zeit/Portionen getestet. Quellenangaben überleben Sicherung und Wiederherstellung; unsichere Links werden abgewiesen. Browserprüfung: vier Plus-Menüpunkte, rote Vorschlagswerte, Speichern öffnet Bestätigungsdialog (Test abgebrochen, keine Nutzerdaten geändert), Commons-Suche liefert sechs Bildkacheln; Anklicken übernimmt ein geladenes lokales JPEG. URL-Rezeptimport übernimmt geladenes JPEG im Bildeditor. Kein Testrezept gespeichert. Interne Asset-Version 20261209-19; normale Adresse gleich.
+
+### Foto-Speichern / schnelle Einkaufseingabe
+50 Tests erfolgreich: Bildtext statt Blob in IndexedDB, Fallback bei nicht verfügbarer IndexedDB über Reload, Lesbarkeit alter Blob-Bilder, getrennte Kacheln pro Einheit, Migration gemischter Altbestände, Teilwortvorschläge und Mengenänderung nur für die letzte Hinzufügung. Vollständiger Browserablauf in eigener Vorschau-Origin auf Port 4175 (von Nutzerdaten getrennt): URL-Rezeptbild importiert, Rezept gespeichert, Seite neu geladen, gespeichertes Foto geladen. Schnelleingabe „Pap“ zeigt Paprika, Symbol übernimmt, Menge 3 antippen; währenddessen eingegebener Folgetext „Mil“ und Cursor bleiben im Eingabefeld. Testvorschau nach Prüfung beendet. Produktive lokale Vorschauen auf 4173/4174 weiter aktiv; interne Asset-Version 20261209-21. Echte iOS-12-Tastatur noch vom Nutzer prüfen.
+
+### 10. Dezember: Einkaufsverbesserungen und Plus im Rezept
+52 Tests bestanden, zusätzliche Prüfungen für Großschreibung, benachbarte gleiche Artikelnamen bei verschiedenen Einheiten sowie vollständige, duplikatfreie Kategorienreihenfolge und Verschieben. Browserprüfung auf separater Test-Origin: „ban“ → 3 Stück wählen → Symbol übernehmen ergibt 3 Bananen. Neuer Text „mil“ schaltet die Mengenwahl auf Milch, ohne den Bananeneintrag zu verändern. Klick auf Überschrift blendet Mengenfeld aus. Langes Drücken der Kategorieüberschrift öffnet die Sortierung, Pfeil verschiebt „Brot und Gebäck“ nach oben; Liste zeigt neue Reihenfolge. Artikelbearbeitung hat Speichern bei Y=102, Mengenfeld bei Y=350 (Speichern oberhalb der Eingaben). Echte Gerätetastatur bleibt Nutzerprüfung.
+
+Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Wochennavigation. Pasta für den bisher leeren Donnerstag eingetragen; Wochenplan zeigt danach Pasta am Donnerstag und unveränderte andere Tage. Prüfung nur im separaten Datenstand auf Port 4175; Nutzerdaten auf 4173/4174 nicht geändert. Testvorschau beendet. Normale Vorschauen weiter aktiv. Interne Asset-Version 20261210-03.
+
+### Auswahlfarbe, Mengenfeld und Sortierfeedback
+52 Tests bestehen weiterhin; Syntax-/ES5-Prüfung erfolgreich. Browserprüfung nur im getrennten Testdatenstand: alle Wochen-Gerichtskacheln sind zunächst ausgewählt/eingefärbt; Antippen entfernt ausgewählt/Farbe. Kein sichtbares Checkbox-Element. Nach „mil“ im Einkaufsfeld blendet Klick auf die nicht fokussierbare Überschrift „Zuletzt verwendet“ das Mengenfeld aus. Sortierdialog zeigt „Fertig“ im Kopf; auch nach Scrollen bleibt der Button im sichtbaren Fenster. Reales Ziehen am Kategoriegriff verschiebt „Brot und Gebäck“ und meldet das Ergebnis; Dragover-Code aktualisiert währenddessen CSS-Reihenfolge/Markierung/Positionsstatus, Touch zusätzlich Plakette. Echtes iPad-Touchfeedback noch vom Nutzer prüfen. Testvorschau wieder beendet; Nutzerdaten unberührt. Interne Asset-Version 20261210-04.
+
+### Instagram-URL, optionale Mengen, Dialogfokus und kompakte Navigation
+60 Tests erfolgreich (inklusive öffentlicher Instagram-Metadaten/oEmbed-Fallback über kontrollierte Testantworten, Linknormalisierung, Auswahl des passenden Posts statt Empfehlungen, optionaler Mengen im Backup und Erhalt unbekannter Mengen beim Skalieren/Einkauf). Live-Netzwerkprüfung des vom Nutzer gelieferten Reels DfuzfPpt9mw: Hähnchensalat, 14 Zutaten, zwei Portionen, Zubereitung und Bildquelle erkannt. Im getrennten Browserdatenstand per URL importiert, ohne erfundene Mengen gespeichert und wieder geöffnet; 14 Zutaten, davon drei ohne Menge. Dialogfokus liegt nicht auf X, Speichern im Kopf, Löschen unten. Google-Bilder-Knopf öffnet korrekte Bildersuche mit Rezepttitel; Google zeigte im Test eine CAPTCHA-Abfrage, nicht umgangen. Mini-Navigation mit sechs Direktbuttons visuell geprüft. Keine Änderungen an den eigentlichen Browser-Nutzerdaten. Interne Asset-Version 20261210-06.

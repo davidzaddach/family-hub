@@ -1,0 +1,6 @@
+# Public branding only; no D1, secrets, assets directory, or proxy binding.
+name = "family-hub-icons"
+main = "server/icons-worker.mjs"
+compatibility_date = "2026-12-10"
+workers_dev = true
+preview_urls = false

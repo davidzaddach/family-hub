@@ -1,0 +1,5 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {publicMedia,imageRoute} from '../server/images.mjs';
+test('cloud image requests reject arbitrary/private targets and unsafe redirects',async()=>{let calls=0;const fetcher=async()=>{calls++;return new Response(null,{status:302,headers:{Location:'https://127.0.0.1/private'}});};await assert.rejects(publicMedia('https://127.0.0.1/private','image',fetcher));await assert.rejects(publicMedia('https://example.invalid/photo','image',fetcher));assert.equal(calls,0);await assert.rejects(publicMedia('https://upload.wikimedia.org/image.jpg','image',fetcher));assert.equal(calls,1);});
+test('cloud images are bounded and requests require the app origin',async()=>{const image=await publicMedia('https://upload.wikimedia.org/image.jpg','image',async()=>new Response(new Uint8Array([255,216,255]),{headers:{'Content-Type':'image/jpeg'}}));assert.match(image,/^data:image\/jpeg;base64,/);assert.equal((await imageRoute(new Request('https://hub.invalid/api/image',{method:'POST',body:'{}'}))).status,403);});

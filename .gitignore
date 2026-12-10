@@ -1,0 +1,25 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env*
+!.env.example
+wrangler.toml
+.DS_Store
+*.sqlite*
+
+family-hub-backup*
+*.sql.backup
+
+.dev.vars*
+.secrets/
+*client_secret*.json
+*credentials*.json
+
+# Private credentials and user exports must never enter source history.
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*service_account*.json
+private-exports/
