@@ -7,3 +7,5 @@ The fh-oil, fh-olive-oil, fh-balsamic, fh-vinegar, fh-juice, fh-syrup and fh-mil
 Family Hub original additions, also CC BY-SA 4.0: fh-yogurt.svg, fh-yogurt-fruit.svg, fh-creme.svg, fh-quark.svg, fh-cup.svg, fh-pumpkin.svg, fh-seeds.svg, fh-broth.svg, fh-curry.svg, fh-flour.svg. Geometric drawings use the same 72px canvas, round black outlines and bright palette.
 
 Additional Family Hub original drawings, also CC BY-SA 4.0: tomato-paste.svg, paprika-powder.svg, orange-juice.svg, apple-juice.svg, mango-juice.svg, cola.svg, oat-milk.svg, almond-milk.svg, soy-milk.svg.
+
+fh-ham-cubes.svg: original Family Hub drawing, CC BY-SA 4.0.

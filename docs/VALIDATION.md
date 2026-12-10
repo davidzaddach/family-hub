@@ -204,3 +204,11 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Isolated browser demo: typing Eier then tapping 12 Stück produces one 12-piece entry, empty text field and focused input. Last symbol remains with a green outline and no check mark until the first next character. Typing Milch and tapping 250 ml also adds directly.
 - Responsive browser at 390px with menu hidden: four columns, 12px main side padding and no horizontal overflow. At 320px: three columns, no horizontal overflow. Open side menu reduces the available column count naturally. Desktop/iPad tile width rules are retained.
 - New artwork reviewed as a rendered strip. All 109 automated tests and syntax checks passed. No production family records changed during these tests.
+
+## Automatic matching and persistent last-item caption · 2026-12-10
+
+- Added default matches for mandarins/clementines, diced ham/bacon, drinking/mineral water and chocolate. Added original ham-cube art; catalog is now 353 entries. Existing OpenMoji mandarin, glass-bottle and chocolate art is reused with source credits.
+- If no explicit assignment or ingredient rule matches, exact normalized catalog labels and conservative plural variants are used automatically. Unknown names retain the generic icon; explicit user choices take precedence. No external lookup or inference is used.
+- Last-item caption is separate from quick-quantity controls and lives directly below the retained composer icon. It remains visible after blur and quantity-panel dismissal and clears when the next ingredient is typed.
+- Isolated browser: all four reported ingredients resolve correctly, Erdbeeren uses the catalog icon, an unknown Testartikel retains its name after leaving the input, and the name clears on first next character. At 390px, a longer generic name remains readable with no horizontal overflow.
+- All 111 automated tests and syntax checks passed; no production family records changed in these tests.
