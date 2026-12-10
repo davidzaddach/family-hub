@@ -7,7 +7,7 @@ import '../public/transfer.js';
 import {validState} from '../server/validation.mjs';
 const S=globalThis.HubSymbols,C=globalThis.HubCore,T=globalThis.HubTransfer;
 test('catalog search supports German names, aliases, accents and category filters',()=>{
- assert.equal(S.entries.length,356);assert.equal(new Set(S.entries.map(x=>x.id)).size,S.entries.length);
+ assert.equal(S.entries.length,358);assert.equal(new Set(S.entries.map(x=>x.id)).size,S.entries.length);
  for(const term of ['Ingwer','Käse','Kaese','Baumkuchen','Gemüsebrühe','Seife','Öl','Balsamicocreme','Flasche','Schaufel','Batterie','Pflaster','Joghurt','Becher','Crème fraîche','Creme fraiche']){
   assert.ok(S.search(term).length,term);
  }
@@ -37,3 +37,11 @@ test('imported ingredient labels resolve specific icons rather than fallback',()
 });
 
 test('same illustration does not merge cucumber article identities',()=>{assert.notEqual(C.itemKey('Salatgurke'),C.itemKey('Gurke'));assert.equal(C.ingredientIcon('Salatgurke'),C.ingredientIcon('Gurke'));});
+test('shallots and thyme have specific artwork and branch quantity parses independently',()=>{
+ assert.equal(C.ingredientIcon('Schalotten'),'shallot');assert.equal(C.ingredientIcon('Thymian'),'thyme');assert.deepEqual(T.editorIngredient('1 Zweig Thymian'),{amount:1,unit:'Zweig',name:'Thymian'});
+});
+test('optional ingredient group headings survive backup and scaling with bounded validation',()=>{
+ const s=C.seed('2026-12-10'),r=s.recipes[0];r.optionalTitle='Für das Topping';r.ingredients.push({name:'Thymian',amount:1,unit:'Zweig',optional:true,optionalGroup:'Zum Garnieren'});
+ assert.ok(validState(s));assert.ok(T.validState(s));const b=T.checkBackup({format:'family-hub-backup',version:1,state:JSON.parse(JSON.stringify(s)),photos:[]});const scaled=C.scaleRecipe(b.state.recipes[0],r.servings*2);assert.equal(scaled.optionalTitle,'Für das Topping');assert.equal(scaled.ingredients.at(-1).optionalGroup,'Zum Garnieren');assert.equal(scaled.ingredients.at(-1).amount,2);
+ r.optionalTitle='x'.repeat(121);assert.equal(validState(s),false);assert.equal(T.validState(s),false);r.optionalTitle='Topping';r.ingredients.at(-1).optionalGroup=123;assert.equal(validState(s),false);assert.equal(T.validState(s),false);
+});

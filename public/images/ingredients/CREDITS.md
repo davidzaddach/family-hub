@@ -38,3 +38,5 @@ Additional defaults: mandarin.svg → OpenMoji 1F34A.svg; water.svg → E0CB.svg
 
 Revised rice.svg and catalog 1F35A.svg; new rolls.svg, sprouts.svg, soy-sauce.svg and FH catalog counterparts: original Family Hub artwork, CC BY-SA 4.0. peas.svg uses OpenMoji 1FADB, CC BY-SA 4.0.
 chickpeas.svg: original Family Hub artwork, CC BY-SA 4.0.
+
+shallot.svg, thyme.svg and FH-shallot.svg/FH-thyme.svg: original Family Hub artwork, CC BY-SA 4.0.

@@ -243,3 +243,10 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Privater Probeimport: drei Schritte ohne doppelte Nummern, alle elf Zutatensymbole im Produktionsbrowser geladen. Privater Folgeimport mit korrigierten Originalmengen und Bild in D1 bestätigt. Keine Nutzerexporte oder Rezeptbilder im Repository.
 
 - Produktion: Kumpir-Originalbild geladen, Quellenlink unter Zubereitung bestätigt, Salatgurke/Kichererbsen/Gouda mit den passenden SVGs. Artikelidentitäten Gurke und Salatgurke bleiben getrennt. 118 Tests bestanden.
+
+## 2026-12-10 · Weitere optionale Zutatengruppen
+
+- Frei bearbeitbare Überschrift und Plus für weitere optionale Gruppen mit eigenem Zutatenfeld. Nur gefüllte Gruppen erscheinen im Rezept; Zuordnungen bleiben bei Sicherung, Synchronisation, Skalierung und Bearbeitung erhalten.
+- Lokaler Browsertest: zwei Gruppen eingegeben, gespeichert, im Rezept geprüft und im Editor erneut geöffnet. Beide Titel und Zutaten erhalten.
+- Eigene Schalotten- und Thymiansymbole im selben SVG-Stil; Zweig/Stiel als Mengen-Einheit erkannt. 358 Katalogeinträge.
+- Gezielte private Rezeptkorrektur: Olivenöl unter benannter optionaler Überschrift, ohne andere Daten zu ersetzen.

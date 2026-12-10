@@ -11,3 +11,5 @@ Additional Family Hub original drawings, also CC BY-SA 4.0: tomato-paste.svg, pa
 fh-ham-cubes.svg: original Family Hub drawing, CC BY-SA 4.0.
 
 Reis (1F35A.svg) replaced with Family Hub original grain artwork. FH-rolls.svg, FH-soy-sauce.svg and FH-sprouts.svg are Family Hub originals. All CC BY-SA 4.0.
+
+shallot.svg, thyme.svg and FH-shallot.svg/FH-thyme.svg: original Family Hub artwork, CC BY-SA 4.0.
