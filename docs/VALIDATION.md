@@ -228,3 +228,9 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - 115 Tests bestanden; Syntaxprüfung und Git-Diff-Prüfung bestanden. Neue Gestenlogik wird auch als ES5 geprüft.
 
 - Nachtrag: Kurzes Tippen pausiert/setzt den kleinen Timer fort; pausierter Timer bleibt sichtbar. Browserprüfung: 08:19 pausiert → 08:19 laufend → 08:19 pausiert. 116 Tests bestanden.
+
+## 2026-12-10 · Navigation
+
+- Mini-Menü: nur die umgebende Fläche transparent, ursprüngliche Buttonflächen und aktive Markierung wiederhergestellt. Im Browser per Screenshot und berechneten Farben bestätigt.
+- Einheitliche SVG-Menüsymbole: Haus, Rezeptbuch, Teller mit Besteck, Einkaufskorb, Kalender, Wecker und Sicherung.
+- Syntaxprüfung und 116 Tests bestanden.

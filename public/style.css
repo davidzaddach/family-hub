@@ -131,4 +131,7 @@ body.dark .hero{background:#363636}body.dark .menu-peek .sidebar{background:rgba
 .timer-card h2{text-align:center}
 @media(max-width:760px){.quick-timer-floating{left:10px;right:auto;bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom))}}
 
-.mini-nav .mini-nav-button,.mini-nav .mini-nav-button:hover,.mini-nav .mini-nav-button:focus,.mini-nav .mini-nav-button.active{background:transparent;box-shadow:none;border-color:transparent}
+.menu-hidden:not(.menu-peek) .navigation-controls{background:transparent}
+.nav-symbol .ui-icon{width:22px;height:22px;vertical-align:middle}
+.mini-nav-button>span{display:flex;align-items:center;justify-content:center}
+.mini-nav-button .ui-icon{width:19px;height:19px}
