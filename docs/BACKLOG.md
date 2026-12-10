@@ -155,3 +155,9 @@ Menü fixiert, Inhaltsbereich rechts als eigener Scrollbereich mit iOS-Momentum-
 ## Bildschirmfüllendes Timerende
 
 Wochensprung „Zur aktuellen Woche“ entfernt. Timerablauf zeigt auf jeder Seite eine bildschirmfüllende Meldung mit großem 00:00 und „Fertig“. Meldung bleibt bis zur Bestätigung sichtbar; der Bestätigungszustand wird lokal gespeichert. Tastaturfokus bleibt währenddessen in der Meldung. Browser-Vollbildmodus oder zuverlässiges Aufwecken des iPads wird dadurch nicht zugesichert.
+
+### AI ingredient symbols: zero paid inference requirement
+
+User prefers AI-generated ingredient art, with initials while missing. Not enabled in the current app: no Workers AI binding, endpoint, inference calls or model download. Keep existing SVGs and initials functional independently of any AI service.
+
+Before implementing hosted generation, verify the actual Cloudflare Workers plan. Workers Free has a hard daily Workers AI free allowance; exceeding it fails requests rather than enabling paid usage. A Workers Paid account can incur overage, and budget notifications alone are not a spending cap. Never upgrade the plan or enable paid inference automatically. If free-only operation cannot be verified, keep generation disabled or offer local generation on the Mac. Cache approved results once per normalized ingredient, keep access private, avoid R2, transmit only the ingredient name, and fall back to initials on limit/errors. This inference constraint does not guarantee that all unrelated account services or storage are free.

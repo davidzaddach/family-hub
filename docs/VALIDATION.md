@@ -159,3 +159,12 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Browser: separate ingredients/preparation focus buttons use only the recipe dialog, hide the other section/photo and return to normal view. Collapse and ingredient selection remain separate actions.
 - Browser: imported source text populated the optional editor fields with energy, carbohydrate, fat, protein and per-portion basis. No synthetic recipe was saved to family state.
 - Nutrition values are source statements, not calculated estimates. They do not change with recipe portion controls. Old recipes without nutrition stay valid. Real iPad text wrapping still needs user verification.
+
+## 2026-12-10: Optional ingredients, source basis and calendar ranges
+
+- 98 automated tests and ES5/syntax checks pass. Optional ingredient flags survive backups/scaling; weekly/default shopping transfers omit them, explicitly selected optional tiles transfer normally. Legacy `(optional)` labels remain recognized.
+- Nutrition import checks explicit serving size and visible source nutrition headings. Per portion, entire recipe, per 100 g/ml are recognized; missing/conflicting evidence is flagged rather than inferred from the number of recipe servings alone. No automatic nutrient estimation or external search from private screenshots.
+- Browser: separate optional ingredient editor, always-visible nutrition fields, source-basis message, origin visibility toggle (tile height 135 -> 116 px with unchanged width), known pumpkin icon and unknown ingredient initials verified without saving test recipes to family state.
+- Calendar: place field is displayed and sent/received through Google; mocked service-account write/read test covers location. No real Google test events were created.
+- Browser: empty day opens new event directly with selected date/title focus; `18` normalizes to `18:00` on blur. Universal start/end dates and all-day checkbox verified. Backend/backup tests cover 18:00 first day -> 15:00 next day and inclusive two-day all-day display with exclusive storage end date.
+- Five local ingredient SVGs added: pumpkin, ginger, seeds, broth, curry. Unknown names render safe text initials; no image inference API or AI binding enabled.

@@ -28,3 +28,9 @@ test('timed multi-day Google events retain end dates and exclude a midnight-only
  assert.equal(e.endDate,'2026-12-12');assert.equal(e.endTime,'00:00');assert.equal(C.eventDayCount(e),2);assert.equal(C.eventOnDay(e,'2026-12-11'),true);assert.equal(C.eventOnDay(e,'2026-12-12'),false);
  const noon={...e,endTime:'12:00'};assert.equal(C.eventOnDay(noon,'2026-12-12'),true);assert.equal(C.eventDayCount(noon),3);
 });
+test('local multi-day timed and all-day events validate for storage and backups',async()=>{
+ await import('../public/transfer.js');const {validState}=await import('../server/validation.mjs'),T=globalThis.HubTransfer,s=C.seed('2026-12-10');
+ s.events=[{id:'range',title:'Besuch',date:'2026-12-12',time:'18:00',endDate:'2026-12-13',endTime:'15:00',note:'',location:'Testort'}];assert.ok(validState(s));assert.ok(T.validState(s));assert.equal(C.eventDayCount(s.events[0]),2);assert.ok(T.checkBackup({format:'family-hub-backup',version:1,state:s,photos:[]}));
+ s.events=[{id:'all-day',title:'Besuch',date:'2026-12-12',time:'00:00',endDate:'2026-12-14',allDay:true,note:''}];assert.ok(validState(s));assert.ok(T.validState(s));assert.equal(C.eventDayCount(s.events[0]),2);assert.equal(C.eventLastDay(s.events[0]),'2026-12-13');
+ s.events[0].endDate='2026-12-11';assert.equal(validState(s),false);assert.equal(T.validState(s),false);
+});

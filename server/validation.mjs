@@ -11,12 +11,13 @@ const provenance=i=>i.sources===undefined||(Array.isArray(i.sources)&&i.sources.
 const aisles=['Obst und Gemüse','Brot und Gebäck','Fleisch und Fisch','Milch und Käse','Getreideprodukte','Fertig- und Tiefkühlprodukte','Zutaten und Gewürze','Snacks und Süßwaren','Getränke','Haushalt','Pflege und Gesundheit','Tierbedarf','Baumarkt und Garten','Eigene Artikel'];
 const shoppingDetails=i=>(i.aisle===undefined||aisles.includes(i.aisle))&&(i.quantities===undefined||(Array.isArray(i.quantities)&&i.quantities.length>0&&i.quantities.length<=20&&i.quantities.every(q=>q&&quantity(q.amount)&&text(q.unit,30))&&i.quantities[0].amount===i.amount&&i.quantities[0].unit===i.unit));
 const validNutrition=n=>n===undefined||n&&typeof n==='object'&&!Array.isArray(n)&&Object.keys(n).every(k=>['basis','energy','carbohydrates','fat','protein'].includes(k)&&text(n[k],120));
+function validEventEnd(e){if(e.allDay!==undefined&&typeof e.allDay!=='boolean'||e.endDate!==undefined&&(!date(e.endDate)||e.endDate<e.date))return false;if(e.allDay)return !!e.endDate&&e.endDate>e.date&&e.endTime===undefined;var clock=e.endTime===undefined||typeof e.endTime==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(e.endTime);if(!clock)return false;if(e.endDate&&e.endDate>e.date)return !!e.endTime;return e.endTime===undefined||e.endTime>e.time;}
 export function validState(s){
   if(!s||typeof s!=='object'||Array.isArray(s))return false;
-  if(!collection(s.recipes,200,r=>r&&validNutrition(r.nutrition)&&recipeVisuals(r)&&id(r.id)&&nonempty(r.title)&&number(r.minutes,1440)&&number(r.servings,50)&&text(r.category,60)&&nonempty(r.steps,12000)&&Array.isArray(r.ingredients)&&r.ingredients.length>0&&r.ingredients.length<=100&&r.ingredients.every(i=>i&&nonempty(i.name)&&text(i.unit,30)&&quantity(i.amount))))return false;
+  if(!collection(s.recipes,200,r=>r&&validNutrition(r.nutrition)&&recipeVisuals(r)&&id(r.id)&&nonempty(r.title)&&number(r.minutes,1440)&&number(r.servings,50)&&text(r.category,60)&&nonempty(r.steps,12000)&&Array.isArray(r.ingredients)&&r.ingredients.length>0&&r.ingredients.length<=100&&r.ingredients.every(i=>i&&nonempty(i.name)&&text(i.unit,30)&&quantity(i.amount)&&(i.optional===undefined||typeof i.optional==='boolean'))))return false;
   if(!s.meals||typeof s.meals!=='object'||Array.isArray(s.meals)||Object.keys(s.meals).length>730)return false;
   if(!Object.entries(s.meals).every(([d,r])=>date(d)&&s.recipes.some(x=>x.id===r)))return false;
   if(!collection(s.shopping,500,i=>i&&shoppingDetails(i)&&provenance(i)&&id(i.id)&&nonempty(i.name)&&text(i.unit,30)&&quantity(i.amount)&&typeof i.checked==='boolean'))return false;
-  if(!collection(s.events,500,e=>e&&id(e.id)&&nonempty(e.title)&&date(e.date)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time)&&text(e.note,300)&&(e.endTime===undefined||(typeof e.endTime==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(e.endTime)&&e.endTime>e.time))))return false;
+  if(!collection(s.events,500,e=>e&&id(e.id)&&nonempty(e.title)&&date(e.date)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time)&&text(e.note,300)&&(e.location===undefined||text(e.location,500))&&validEventEnd(e)))return false;
   return true;
 }

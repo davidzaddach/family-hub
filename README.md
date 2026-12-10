@@ -36,6 +36,8 @@ Lokale Vorschau: http://127.0.0.1:4173 . Alternativ `Family-Hub-starten.command`
 
 Importierte Nährwerte (Brennwert/Kalorien, Kohlenhydrate, Fett, Eiweiß) behalten ihre angegebene Bezugsgröße. Es werden keine fehlenden Werte berechnet; Angaben lassen sich im Rezepteditor ändern und sind in Datensicherungen enthalten.
 
+Optionale Zutaten haben einen eigenen Editorbereich und erscheinen nur, wenn er gefüllt ist. Bei normalen oder wöchentlichen Übernahmen auf die Einkaufsliste bleiben sie außen vor; einzeln markiert lassen sie sich übernehmen. Rezeptbezüge können auf der Einkaufsliste ausgeblendet werden. Kalendertermine unterstützen Ort sowie Start-/Enddatum, einschließlich mehrtägiger ganztägiger Termine.
+
 ## Sicherheit und Deployment
 
 Siehe [Deployment](docs/DEPLOYMENT.md), [Dienstkonto](docs/SERVICE-ACCOUNT.md) und [Architektur](docs/ARCHITECTURE.md). Echte Konfigurationen, Tokens, private Schlüssel, Datenbankexporte und Familienbackups gehören nicht in Git. Geheimnisse ausschließlich als Worker-Secrets speichern. Die `.gitignore` schließt lokale Konfigurationen und übliche Credential-Dateien aus; das ersetzt keine Prüfung vor jedem Upload.
