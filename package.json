@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node scripts/preview.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check public/symbols.js && node --check public/app.js && node --check public/core.js && node --check public/press.js && node --check public/photos.js && node --check scripts/preview.mjs && node --check server/worker.mjs && node --check public/transfer.js && node --check scripts/import-source.mjs && node --check scripts/pdf-text.mjs && node --check scripts/instagram.mjs && node --check server/google.mjs && node --check server/google-service.mjs && node --check server/photos.mjs && node --check server/instagram.mjs && node --check server/images.mjs && node --check public/file-import.mjs && node --check public/file-layout.mjs && node --check server/web-source.mjs && node --check public/tile-fit.js",
+    "check": "node --check public/quick-timer.js && node --check public/symbols.js && node --check public/app.js && node --check public/core.js && node --check public/press.js && node --check public/photos.js && node --check scripts/preview.mjs && node --check server/worker.mjs && node --check public/transfer.js && node --check scripts/import-source.mjs && node --check scripts/pdf-text.mjs && node --check scripts/instagram.mjs && node --check server/google.mjs && node --check server/google-service.mjs && node --check server/photos.mjs && node --check server/instagram.mjs && node --check server/images.mjs && node --check public/file-import.mjs && node --check public/file-layout.mjs && node --check server/web-source.mjs && node --check public/tile-fit.js",
     "start:lan": "node scripts/preview.mjs --lan",
     "build:imports": "node scripts/build-import-assets.mjs"
   },

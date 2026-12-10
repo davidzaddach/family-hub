@@ -219,3 +219,10 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Pointer/touch navigation removes the transient global focus outline and tap highlight from full/compact menu entries. Keyboard Tab navigation retains an explicit visible outline via input-modality tracking, including legacy Safari-compatible code.
 - Isolated browser: recipe ingredients added to shopping show the expected DOM/visual order, two-line provenance cap and smaller quantities. Tab focus is visible; subsequent pointer navigation clears the keyboard-focus class. No production family data changed.
 - All 111 automated tests, syntax checks and diff whitespace checks pass.
+
+## 2026-12-10 · Schnell-Timer und kompaktere Ansichten
+
+- Schnell-Timer unten links: halten, vertikal ziehen und beim Loslassen starten; derselbe Platz zeigt den laufenden Timer. Abbruch bei Fokusverlust und Touch-Abbruch.
+- Browser: Ziehgeste startet Timer; neue Position mit 18 px Abstand links/unten bestätigt.
+- Entfernte Hinweiszeilen, mittige Kochtimer-Überschrift, kompaktere Einkaufsabstände und transparente Mini-Navigation.
+- 115 Tests bestanden; Syntaxprüfung und Git-Diff-Prüfung bestanden. Neue Gestenlogik wird auch als ES5 geprüft.

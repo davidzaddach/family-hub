@@ -119,3 +119,16 @@ body.dark .hero{background:#363636}body.dark .menu-peek .sidebar{background:rgba
 
 .shopping-tile .tile-source{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:100%;font-size:calc(10px * var(--tile-scale,1));line-height:1.25;max-height:2.5em;margin:0 0 calc(5px * var(--tile-scale,1));font-weight:400;color:var(--muted);opacity:.85}.shopping-tile .tile-amount{font-size:calc(12px * var(--tile-scale,1));font-weight:400}.detail-ingredients .tile-amount{font-size:calc(11px * var(--tile-scale,1));font-weight:400}
 .nav button,.mini-nav button{-webkit-tap-highlight-color:transparent}.nav button:focus,.mini-nav button:focus{outline:none}.nav button.keyboard-focus:focus,.mini-nav button.keyboard-focus:focus{outline:3px solid #c69b45;outline-offset:3px}
+.sidebar .brand{gap:7px;align-items:flex-start}.sidebar .brand-title{flex:1;min-width:0}.quick-timer-button{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;flex-shrink:0;width:34px!important;min-width:34px!important;height:36px;min-height:36px;padding:6px!important;margin:0!important;background:var(--paper);border:1px solid var(--line);border-radius:9px}.quick-timer-button .ui-icon{width:21px;height:21px}.quick-timer-floating{position:fixed;right:12px;top:8px;z-index:18}.quick-timer-popup{position:fixed;z-index:60;width:180px;padding:14px 10px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.2);text-align:center;pointer-events:none}.quick-timer-popup strong{display:block;font-size:27px;font-variant-numeric:tabular-nums;line-height:1.2}.quick-timer-popup span,.quick-timer-popup small{display:block;color:var(--muted);font-size:12px;margin-top:7px}.quick-timer-popup small{margin-top:4px}
+@media(max-width:760px){.sidebar .brand>img{display:none}.sidebar .brand-title{font-size:15px}.sidebar .quick-timer-button{width:30px!important;min-width:30px!important;height:34px;min-height:34px;padding:4px!important}.sidebar .brand{gap:3px}.quick-timer-floating{right:10px}}
+
+/* Compact shopping spacing and a shared bottom-left timer position. */
+.quick-timer-floating{left:18px;right:auto;top:auto;bottom:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:35}
+.quick-timer-floating[hidden]{display:none}
+.shopping-suggestions{margin-bottom:10px}
+#shopping-results>.done-section{margin-top:12px}
+#shopping-results>.done-section>.section-heading{margin-top:14px}
+.timer-card h2{text-align:center}
+@media(max-width:760px){.quick-timer-floating{left:10px;right:auto;bottom:10px;bottom:calc(10px + env(safe-area-inset-bottom))}}
+
+.mini-nav .mini-nav-button,.mini-nav .mini-nav-button:hover,.mini-nav .mini-nav-button:focus,.mini-nav .mini-nav-button.active{background:transparent;box-shadow:none;border-color:transparent}
