@@ -108,3 +108,12 @@ test('dairy tubs receive specific icons without treating cream or coconut milk a
 test('specific pantry and drink icons precede generic fruit and milk matches',()=>{for(const [name,key] of [['Tomatenmark','tomato-paste'],['Paprikapulver edelsüß','paprika-powder'],['Orangensaft','orange-juice'],['Apfelsaft','apple-juice'],['Mango Saft','mango-juice'],['Cola','cola'],['Hafermilch','oat-milk'],['Mandelmilch','almond-milk'],['Sojadrink','soy-milk']])assert.equal(C.ingredientIcon(name),key);assert.equal(C.ingredientIcon('Paprika'),'pepper');assert.equal(C.ingredientIcon('Apfel'),'apple');});
 
 test('mandarins, diced ham, drinking water and chocolate receive automatic icons',()=>{for(const [name,key] of [['Mandarinen','mandarin'],['Clementinen','mandarin'],['Schinkenwürfel','ham-cubes'],['Mineralwasser still','water'],['Wasser','water'],['Sprudelwasser','water'],['Schokolade','chocolate'],['Vollmilchschokolade','chocolate']])assert.equal(C.ingredientIcon(name),key);assert.equal(C.ingredientIcon('Schokoladenmilch'),'milk');assert.notEqual(C.ingredientIcon('Wasserstoffperoxid'),'water');});
+
+test('multiple dishes on a day aggregate independently and support per-dish selection',()=>{
+ const s=C.seed('2026-12-09');s.meals={'2026-12-07':['r1','r2']};
+ assert.deepEqual(C.mealIds('r1'),['r1']);
+ const ids=['r1','r2'];C.mealIds(ids).pop();assert.equal(ids.length,2);
+ const all=C.ingredientsForWeek(s,'2026-12-07');assert.equal(all.find(i=>i.name==='Feta').amount,200);assert.equal(all.find(i=>i.name==='Pasta').amount,400);
+ const selected=C.ingredientsForWeek(s,'2026-12-07',['2026-12-07|r2']);assert.ok(selected.some(i=>i.name==='Pasta'));assert.ok(!selected.some(i=>i.name==='Feta'));
+ assert.equal(C.ingredientsForWeek(s,'2026-12-07',['2026-12-07']).length,all.length);
+});

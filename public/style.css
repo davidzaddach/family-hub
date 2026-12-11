@@ -141,3 +141,12 @@ body.dark .hero{background:#363636}body.dark .menu-peek .sidebar{background:rgba
 #r-ingredients,#r-optional-ingredients,.optional-group-ingredients{overflow-y:hidden;resize:none}
 #optional-ingredients-editor{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
 .sidebar .nav{padding-bottom:85px}
+
+#r-steps{overflow-y:hidden;resize:none;max-height:none}
+.detail-ingredients button{width:74px;min-height:96px;margin:3px;padding:5px}.detail-ingredients .ingredient-icon{width:30px;height:30px}.detail-ingredients strong{font-size:12px}.detail-ingredients .tile-amount{font-size:10px}
+.optional-ingredient-group{flex:1 1 155px;min-width:0;margin:8px 4px 4px}.optional-ingredient-group h4{font-size:13px;margin:6px 0}.optional-ingredient-tiles{margin:0;align-content:flex-start}
+.day-shell{position:relative}.day-add{position:absolute;right:4px;bottom:7px}.week-plan .day-card{padding-right:84px}.week-plan .day-edit{right:42px}
+
+.week-plan .day-edit,.week-plan .day-add{position:absolute;top:50%;bottom:auto;transform:translateY(-50%);width:34px;min-width:34px;height:34px;min-height:34px;padding:7px;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--paper)}.week-plan .day-edit{right:44px}.week-plan .day-add{right:5px}
+
+.optional-ingredient-lists{display:flex;flex-wrap:wrap;gap:8px}.optional-ingredient-group{width:auto;flex:1 1 155px}.ingredient-list-heading{display:flex;align-items:center;min-width:0}.ingredient-group-title{background:none;border:0;text-align:left;font-weight:650;font-size:15px;padding:5px;min-height:34px}.ingredient-group-title.selected{background:var(--soft);color:var(--green)}.ingredient-group-arrow{background:none;border:0;min-width:30px;padding:4px;min-height:34px}.ingredient-heading{flex-wrap:wrap;gap:5px}.detail-ingredients .ingredient-tile{width:74px;height:96px;min-height:96px}.detail-ingredients[hidden]{display:none}

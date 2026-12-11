@@ -1,3 +1,7 @@
+## 11. Dezember 2026 · Zutaten und Wochenplan
+
+Direkte Auswahl im Rezept: Listentitel markieren Gruppen, eigene Pfeile klappen sie ein. Select all und anschließende Gruppen-/Einzelabwahl lokal im Browser geprüft; nur Kartoffeln, Feta und Thymian wurden ohne Popup übernommen, abgewählte Paprika und Olivenöl blieben aus. Wochenplan unterstützt mehrere Gerichte je Tag, bestehende Einzelzuordnungen bleiben lesbar. Filter und Beilagenauswahl lokal geprüft. Plus und Bearbeiten verwenden gleiche Maße und vertikale Ausrichtung. Zubereitung wächst im Editor mit. 123 automatisierte Tests einschließlich Mehrfachplanung, Einkaufsaggregation, Backup- und Servervalidierung bestanden.
+
 # Aktuelle Abnahme, 10. Dezember 2026
 
 76 automatisierte Tests bestanden. Syntax und ES5-Kompatibilität erfolgreich geprüft. Enthalten: Access-JWT/Origin/Größenprüfung, D1-Versionierung und Fotos, Kalender-Dienstkonto ohne Impersonation, feste Kalenderbindung, Verschlüsselung des alternativen OAuth-Flows, Foto-Backup-Restore mit Rollback, optionale Zutatenmengen und mehrtägige Kalenderbereiche.

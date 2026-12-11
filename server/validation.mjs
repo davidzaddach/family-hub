@@ -17,7 +17,7 @@ export function validState(s){
   if(!s||typeof s!=='object'||Array.isArray(s)||!globalThis.HubSymbols.valid(s.ingredientSymbols))return false;
   if(!collection(s.recipes,200,r=>r&&(r.optionalTitle===undefined||text(r.optionalTitle,120))&&(r.sourceUrl===undefined||typeof r.sourceUrl==='string'&&r.sourceUrl.length<=2000&&/^https:\/\//.test(r.sourceUrl))&&validNutrition(r.nutrition)&&recipeVisuals(r)&&id(r.id)&&nonempty(r.title)&&number(r.minutes,1440)&&number(r.servings,50)&&text(r.category,60)&&nonempty(r.steps,12000)&&Array.isArray(r.ingredients)&&r.ingredients.length>0&&r.ingredients.length<=100&&r.ingredients.every(i=>i&&nonempty(i.name)&&text(i.unit,30)&&quantity(i.amount)&&(i.optional===undefined||typeof i.optional==='boolean')&&(i.optionalGroup===undefined||text(i.optionalGroup,120)))))return false;
   if(!s.meals||typeof s.meals!=='object'||Array.isArray(s.meals)||Object.keys(s.meals).length>730)return false;
-  if(!Object.entries(s.meals).every(([d,r])=>date(d)&&s.recipes.some(x=>x.id===r)))return false;
+  if(!Object.entries(s.meals).every(([d,r])=>date(d)&&(typeof r==='string'?[r]:Array.isArray(r)?r:[]).length>0&&(typeof r==='string'?[r]:r).length<=10&&new Set(typeof r==='string'?[r]:r).size===(typeof r==='string'?[r]:r).length&&(typeof r==='string'?[r]:r).every(id=>s.recipes.some(x=>x.id===id))))return false;
   if(!collection(s.shopping,500,i=>i&&shoppingDetails(i)&&provenance(i)&&id(i.id)&&nonempty(i.name)&&text(i.unit,30)&&quantity(i.amount)&&typeof i.checked==='boolean'))return false;
   if(!collection(s.events,500,e=>e&&id(e.id)&&nonempty(e.title)&&date(e.date)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time)&&text(e.note,300)&&(e.location===undefined||text(e.location,500))&&validEventEnd(e)))return false;
   return true;
