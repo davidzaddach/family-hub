@@ -274,3 +274,7 @@ Suchfeld ergänzt, kombiniert mit den vorhandenen Kategorien. Eingabe aktualisie
 ## Freie Gerichtstitel und Einkaufseingabe
 
 Wochenplan erlaubt reine Titel ohne erfundene Zutaten oder Zubereitung; wahlweise nur geplant oder in der Rezeptsammlung zum Ergänzen. Server und Backup akzeptieren explizite Titelentwürfe; normale Rezepte behalten Pflichtangaben. Browserprüfung: direkter Suchfokus, freier Eintrag, nachträgliche Übernahme in die Sammlung, geschlossener/öffnender Zuletzt-verwendet-Abschnitt und sticky Einkaufsfeld. Filter im Picker horizontal statt mehrzeilig; echte iPhone-Tastatur noch nicht auf Gerät geprüft. 124 Tests einschließlich Titelentwurf-Validierung, Backup und Einkaufsaggregation bestanden.
+
+## Einkaufssuche, reine Wochenplansuche und mobile Aktionen
+
+Einkaufsfeld scrollt nach dem Antippen nach oben, ohne die laufende Tippgeste zu verschieben. Lokal bei 390 px geprüft: Fokus shopping-name, Scrollposition 0, Reis-Vorschläge und Mengen sichtbar. Zuletzt verwendet hat eine eigene Pfeiltaste an der Überschrift. Wochenplan nur Textsuche; Häkchen und Pfeil rechts im Eingabefeld, Desktop-Titelhinweise, kurze sichtbare Erklärung auf Touchgeräten. Mobile Schnellnavigation mit 44×44-px-Tippflächen bei 390 px geprüft. 124 Tests und Syntaxprüfung bestanden. Echte iPhone-Tastatur nicht auf Gerät geprüft.
