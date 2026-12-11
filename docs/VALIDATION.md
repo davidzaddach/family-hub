@@ -262,3 +262,7 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 - Touch/Maus/Tastatur sowie Grenzwerte 60→50, 10→9, 1→0 und Gegenrichtung getestet. Abbruch räumt Halte- und Randtimer auf.
 - Überlagerter Menü-Fußtext entfernt, Platz für den kleinen Timer reserviert.
 - Syntaxprüfung und 121 Tests bestanden; Browserprüfung von Feldwachstum, Trennung, kurzem Tippen und freiem Menübereich.
+
+## 11. Dezember · Gemeinsame Zutatenansicht und Tageszeilen
+
+Select all wechselt bei vollständiger Auswahl auf Deselect all und hebt die Auswahl wieder auf. Ein gemeinsamer Pfeil blendet sämtliche Zutatenlisten und die Aktionsbuttons aus; nur Zutaten und Pfeil bleiben im Zutatenbereich. Optionale Gruppen stehen untereinander. Browserprüfung: vollständige Auswahl, Abwahl und Einklappen erfolgreich. Wochenplan zeigt Tagesnamen einmal, Gerichte bei Platz nebeneinander; einzelne Gerichte und alle Tagesgerichte über X lokal erfolgreich entfernt. Bestehende 123 Tests und Syntaxprüfung erfolgreich.
