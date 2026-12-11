@@ -266,3 +266,7 @@ Plus in geöffnetem Rezept öffnet sieben Tage mit bestehenden Gerichten und Woc
 ## 11. Dezember · Gemeinsame Zutatenansicht und Tageszeilen
 
 Select all wechselt bei vollständiger Auswahl auf Deselect all und hebt die Auswahl wieder auf. Ein gemeinsamer Pfeil blendet sämtliche Zutatenlisten und die Aktionsbuttons aus; nur Zutaten und Pfeil bleiben im Zutatenbereich. Optionale Gruppen stehen untereinander. Browserprüfung: vollständige Auswahl, Abwahl und Einklappen erfolgreich. Wochenplan zeigt Tagesnamen einmal, Gerichte bei Platz nebeneinander; einzelne Gerichte und alle Tagesgerichte über X lokal erfolgreich entfernt. Bestehende 123 Tests und Syntaxprüfung erfolgreich.
+
+## 11. Dezember · Textsuche in der Wochenplan-Rezeptauswahl
+
+Suchfeld ergänzt, kombiniert mit den vorhandenen Kategorien. Eingabe aktualisiert nur Treffer und behält den Fokus; Filterwechsel erhält den Suchtext. Browserprüfung: „pasta“ liefert Pasta, zusätzlicher Kartoffeln-Filter liefert den verständlichen Leerzustand. Syntaxprüfung und 123 Tests bestanden.
