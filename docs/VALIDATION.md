@@ -282,3 +282,9 @@ Einkaufsfeld scrollt nach dem Antippen nach oben, ohne die laufende Tippgeste zu
 ## Kalendergerichte und gemerkte Einkaufshistorie
 
 Geplante Gerichte mit Foto und Rezeptlink in Monat, Woche, Tagesdialog sowie gesondertem Bereich der kommenden Liste. Schalter im neuen Termin wechselt zur Rezeptplanung für das ausgewählte Datum; lokal erfolgreich Rezept hinzugefügt. Zuletzt verwendet initial offen, Zustand pro Gerät gespeichert; Schließen und Neuladen im Browser geprüft. Größere Menü-Illustrationen und mobile Tippflächen, mit horizontalem Überlauf auf schmalen Geräten. Syntax und 124 Tests bestanden.
+
+## Kalenderbilder, Rezeptvervollständigung und Verschieben
+
+Neue freie Gerichte öffnen direkt den Rezepteditor mit Bildsuche zum Titel. Zutaten/Zubereitung können ergänzt oder ein Foto allein am Titelentwurf gespeichert werden. Lokaler Browserdurchlauf: Tomatensuppe gesucht, passendes Commons-Foto gewählt, Entwurf gespeichert und Foto im Kalender angezeigt. Unbebilderte Titel erhalten einen neutralen Platzhalter statt eines falschen Standardfotos. Termine zeigen passende Katalogmotive oder das gespeicherte Bild eines gleichnamigen Rezepts.
+
+Maus-Drag und Touch-Halten zum Verschieben in Monat/Woche; geplante Gerichte aktualisieren dieselbe Wochenplan-Zuordnung. Lokaler Browser: Gericht 9.→12. Dezember und Termin 10.→14. Dezember verschoben, Wochenplan und Uhrzeit geprüft. Google-Termine verwenden vorhandenes PUT/PATCH mit etag-Konfliktprüfung und Schreibrechten. Keine realen Google-Termine zu Testzwecken verändert. 129 Tests inklusive Touch-Abbruch, synthetischer Klickunterdrückung, Mehrfachgerichten, DST und Mehrtagesspannen sowie ES5-/Syntaxprüfung bestanden. Touchgesten nicht auf echtem iPhone geprüft.

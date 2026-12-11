@@ -117,3 +117,16 @@ test('multiple dishes on a day aggregate independently and support per-dish sele
  const selected=C.ingredientsForWeek(s,'2026-12-07',['2026-12-07|r2']);assert.ok(selected.some(i=>i.name==='Pasta'));assert.ok(!selected.some(i=>i.name==='Feta'));
  assert.equal(C.ingredientsForWeek(s,'2026-12-07',['2026-12-07']).length,all.length);
 });
+
+test('moving planned recipes preserves side dishes and merges duplicate destination',()=>{
+ const s=C.seed('2026-12-09');s.meals={'2026-12-07':['r1','r2'],'2026-12-08':['r3']};const before=JSON.stringify(s);
+ const moved=C.movePlannedMeal(s,'r1','2026-12-07','2026-12-08');assert.deepEqual(moved.meals['2026-12-07'],['r2']);assert.deepEqual(moved.meals['2026-12-08'],['r3','r1']);assert.equal(JSON.stringify(s),before);
+ const duplicate=C.movePlannedMeal({...s,meals:{'2026-12-07':['r1'],'2026-12-08':['r1']}},'r1','2026-12-07','2026-12-08');assert.equal(duplicate.meals['2026-12-07'],undefined);assert.deepEqual(duplicate.meals['2026-12-08'],['r1']);
+ assert.throws(()=>C.movePlannedMeal(s,'absent','2026-12-07','2026-12-08'));
+ assert.throws(()=>C.movePlannedMeal({...s,meals:{...s.meals,'2026-12-08':Array.from({length:10},(_,i)=>'other'+i)}},'r1','2026-12-07','2026-12-08'));
+});
+test('calendar drag shifts civil days across DST and retains time, duration and Google etag',()=>{
+ const event={id:'e',title:'Reise',date:'2026-03-28',time:'18:30',endDate:'2026-03-30',endTime:'09:15',google:true,etag:'v1'};
+ const moved=C.shiftCalendarEvent(event,'2026-03-29','2026-04-02');assert.equal(moved.date,'2026-04-01');assert.equal(moved.endDate,'2026-04-03');assert.equal(moved.time,'18:30');assert.equal(moved.endTime,'09:15');assert.equal(moved.etag,'v1');assert.equal(event.date,'2026-03-28');
+ const allDay=C.shiftCalendarEvent({date:'2026-12-31',endDate:'2027-01-03',allDay:true,time:'00:00'},'2026-12-31','2027-01-02');assert.equal(allDay.endDate,'2027-01-05');assert.equal(allDay.allDay,true);
+});
