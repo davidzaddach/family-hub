@@ -278,3 +278,7 @@ Wochenplan erlaubt reine Titel ohne erfundene Zutaten oder Zubereitung; wahlweis
 ## Einkaufssuche, reine Wochenplansuche und mobile Aktionen
 
 Einkaufsfeld scrollt nach dem Antippen nach oben, ohne die laufende Tippgeste zu verschieben. Lokal bei 390 px geprüft: Fokus shopping-name, Scrollposition 0, Reis-Vorschläge und Mengen sichtbar. Zuletzt verwendet hat eine eigene Pfeiltaste an der Überschrift. Wochenplan nur Textsuche; Häkchen und Pfeil rechts im Eingabefeld, Desktop-Titelhinweise, kurze sichtbare Erklärung auf Touchgeräten. Mobile Schnellnavigation mit 44×44-px-Tippflächen bei 390 px geprüft. 124 Tests und Syntaxprüfung bestanden. Echte iPhone-Tastatur nicht auf Gerät geprüft.
+
+## Kalendergerichte und gemerkte Einkaufshistorie
+
+Geplante Gerichte mit Foto und Rezeptlink in Monat, Woche, Tagesdialog sowie gesondertem Bereich der kommenden Liste. Schalter im neuen Termin wechselt zur Rezeptplanung für das ausgewählte Datum; lokal erfolgreich Rezept hinzugefügt. Zuletzt verwendet initial offen, Zustand pro Gerät gespeichert; Schließen und Neuladen im Browser geprüft. Größere Menü-Illustrationen und mobile Tippflächen, mit horizontalem Überlauf auf schmalen Geräten. Syntax und 124 Tests bestanden.
