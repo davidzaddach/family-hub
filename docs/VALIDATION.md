@@ -270,3 +270,7 @@ Select all wechselt bei vollständiger Auswahl auf Deselect all und hebt die Aus
 ## 11. Dezember · Textsuche in der Wochenplan-Rezeptauswahl
 
 Suchfeld ergänzt, kombiniert mit den vorhandenen Kategorien. Eingabe aktualisiert nur Treffer und behält den Fokus; Filterwechsel erhält den Suchtext. Browserprüfung: „pasta“ liefert Pasta, zusätzlicher Kartoffeln-Filter liefert den verständlichen Leerzustand. Syntaxprüfung und 123 Tests bestanden.
+
+## Freie Gerichtstitel und Einkaufseingabe
+
+Wochenplan erlaubt reine Titel ohne erfundene Zutaten oder Zubereitung; wahlweise nur geplant oder in der Rezeptsammlung zum Ergänzen. Server und Backup akzeptieren explizite Titelentwürfe; normale Rezepte behalten Pflichtangaben. Browserprüfung: direkter Suchfokus, freier Eintrag, nachträgliche Übernahme in die Sammlung, geschlossener/öffnender Zuletzt-verwendet-Abschnitt und sticky Einkaufsfeld. Filter im Picker horizontal statt mehrzeilig; echte iPhone-Tastatur noch nicht auf Gerät geprüft. 124 Tests einschließlich Titelentwurf-Validierung, Backup und Einkaufsaggregation bestanden.

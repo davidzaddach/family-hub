@@ -31,3 +31,11 @@ test('multiple planned dishes survive backups and both validators reject invalid
  assert.ok(validState(b.state));assert.ok(T.validState(b.state));assert.deepEqual(T.checkBackup(JSON.parse(JSON.stringify(b))).state.meals['2026-12-07'],['r1','r2']);
  for(const value of [[],['r1','r1'],['r1','absent'],[null],{},7]){b.state.meals['2026-12-07']=value;assert.equal(validState(b.state),false);assert.equal(T.validState(b.state),false);}
 });
+
+test('free meal titles survive storage and backups without fabricated ingredients',()=>{
+ const b=backup(),r={id:'free-title',title:'Pizza bestellen',minutes:30,servings:4,category:'',ingredients:[],steps:'',titleOnly:true,planOnly:true};
+ b.state.recipes.push(r);b.state.meals['2026-12-07']=[r.id];
+ for(const validate of [validState,T.validState]){assert.ok(validate(b.state));delete r.planOnly;assert.ok(validate(b.state));r.planOnly=true;r.titleOnly=false;assert.equal(validate(b.state),false);r.titleOnly=true;}
+ assert.equal(T.checkBackup(JSON.parse(JSON.stringify(b))).state.recipes.at(-1).title,'Pizza bestellen');
+ const summarize=()=>JSON.stringify(ctx.HubCore.ingredientsForWeek(b.state,'2026-12-07').map(({id,...item})=>item));const items=summarize();delete b.state.meals['2026-12-07'];assert.equal(summarize(),items);
+});
