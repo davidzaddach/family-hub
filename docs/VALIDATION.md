@@ -302,3 +302,7 @@ Browserprüfung ohne Mikrofonaufnahme: „Milch, Eier und 500 Gramm Mehl“ getr
 ## 14. Dezember · Breitere Zutatenbegriffe für Spracheingabe
 
 Fehlendes „Kürbis“ führte dazu, dass die vollständige Wortfolge „Tomaten Gurke Kürbis“ erhalten blieb. Worterkennung um Gemüse, Kräuter, Backzutaten und Katalogbezeichnungen mit Pluralformen erweitert. Tests für Originalfolge, Mengen im letzten Artikel, Auberginen/Fenchel/Kohlrabi und mehrteilige Rote Bete erfolgreich. 139 Tests und Syntaxprüfung bestanden. Unbekannte oder mehrdeutige Bezeichnungen können weiterhin explizite Trennwörter benötigen; keine akustische iPad-Prüfung behauptet.
+
+## 14. Dezember · Vorrang für getrennte bekannte Zutaten
+
+Zusätzlicher Regressionstest „Hafermilch Joghurt, Zitrone“ und ungetrennter Variante mit bereits gespeichertem Sammelnamen. Bekannte Grundzutaten werden bei der Zerlegung gegenüber zuvor gespeicherten Sammelbezeichnungen priorisiert. Alle 140 Tests und Syntaxprüfung erfolgreich.
