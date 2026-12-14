@@ -306,3 +306,7 @@ Fehlendes „Kürbis“ führte dazu, dass die vollständige Wortfolge „Tomate
 ## 14. Dezember · Vorrang für getrennte bekannte Zutaten
 
 Zusätzlicher Regressionstest „Hafermilch Joghurt, Zitrone“ und ungetrennter Variante mit bereits gespeichertem Sammelnamen. Bekannte Grundzutaten werden bei der Zerlegung gegenüber zuvor gespeicherten Sammelbezeichnungen priorisiert. Alle 140 Tests und Syntaxprüfung erfolgreich.
+
+## Sprachtextfeld nur auf Anforderung
+
+Separaten Textlistenknopf entfernt. Sprachbereich startet geschlossen, öffnet beim direkten Sprachstart und schließt bei manuellem Stopp oder Navigation aus der Einkaufsliste. 140 Tests und Syntaxprüfung erfolgreich.
