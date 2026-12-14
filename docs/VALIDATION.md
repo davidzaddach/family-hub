@@ -310,3 +310,9 @@ Zusätzlicher Regressionstest „Hafermilch Joghurt, Zitrone“ und ungetrennter
 ## Sprachtextfeld nur auf Anforderung
 
 Separaten Textlistenknopf entfernt. Sprachbereich startet geschlossen, öffnet beim direkten Sprachstart und schließt bei manuellem Stopp oder Navigation aus der Einkaufsliste. 140 Tests und Syntaxprüfung erfolgreich.
+
+## 14. Dezember · Einzelübernahme im normalen Einkaufsfeld
+
+Separaten Sprachbereich, Mikrofon und Browser-Spracherkennung vollständig entfernt. Neues Wort-für-Wort-Verfahren wird ausdrücklich über „Einzelne Zutaten übernehmen“ im normalen Einkaufsformular ausgeführt. Beliebige Namen werden getrennt, Zahlen und Einheiten bleiben beim unmittelbar folgenden Artikel; ohne Mengenangabe dieselbe Stück-Vorgabe wie beim normalen Hinzufügen. Das normale Plus erhält mehrteilige Artikelnamen.
+
+Browserprüfung: fünf Artikel aus „Eier Tomate Kürbis Cola Fanta“, Mengen aus „6 Eier 500 Gramm Mehl Milch“, normales Plus für „rote Paprika“ sowie Fehler bei „Milch 500 Gramm“ ohne Teilübernahme. Kein Mikrofon-/Sprachpanel mehr im DOM. 133 Tests nach Entfernung der ersetzten Sprachsteuerungstests und Ergänzung gezielter Listenparser-Tests erfolgreich; Syntax und ES5 geprüft.
