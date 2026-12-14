@@ -298,3 +298,7 @@ Browserprüfung ohne Mikrofonaufnahme: „Milch, Eier und 500 Gramm Mehl“ getr
 ## 14. Dezember · Zutatennamen ohne Trennzeichen
 
 „Milch Eier und 500 Gramm Mehl“ sowie „Milch Eier 500 Gramm Mehl“ werden als drei Artikel verarbeitet. Erkennung nutzt bekannte Zutaten und Namen aus vorhandenen Rezepten/Artikeln; längere Bezeichnungen bleiben erhalten, unbekannte Ausdrücke werden nicht willkürlich zerlegt. Früher gespeicherte zusammengefügte Namen verhindern die Korrektur nicht. Spracheingabe starten und Mikrofon verwenden denselben direkten Start im Klickereignis, Textliste bleibt separat. Browserprüfung: Originalbeispiel ohne Komma, keine Milch-Eier-Kachel. 138 Tests und Syntaxprüfung bestanden; echter Mikrofontest auf iPhone weiterhin ausstehend.
+
+## 14. Dezember · Breitere Zutatenbegriffe für Spracheingabe
+
+Fehlendes „Kürbis“ führte dazu, dass die vollständige Wortfolge „Tomaten Gurke Kürbis“ erhalten blieb. Worterkennung um Gemüse, Kräuter, Backzutaten und Katalogbezeichnungen mit Pluralformen erweitert. Tests für Originalfolge, Mengen im letzten Artikel, Auberginen/Fenchel/Kohlrabi und mehrteilige Rote Bete erfolgreich. 139 Tests und Syntaxprüfung bestanden. Unbekannte oder mehrdeutige Bezeichnungen können weiterhin explizite Trennwörter benötigen; keine akustische iPad-Prüfung behauptet.
