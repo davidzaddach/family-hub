@@ -68,6 +68,16 @@
   }
   function articleName(name){name=String(name||'').trim();return name.charAt(0).toUpperCase()+name.slice(1);}
   function sortShopping(items){return items.slice().sort(function(a,b){var x=itemKey(a.name),y=itemKey(b.name);return x.localeCompare(y,'de')||unitKey(a.unit).localeCompare(unitKey(b.unit),'de')||String(a.id).localeCompare(String(b.id));});}
+  // Alternate newest and most-used entries so both are easy to reach.
+  function prioritizeUsage(items,recent,count){
+    var rows=items.map(function(item,index){return {item:item,index:index,recent:recent(item,index)||0,count:count(item)||0};}),latest=rows.slice().sort(function(a,b){return b.recent-a.recent||b.index-a.index;}),frequent=rows.filter(function(r){return r.count>0;}).sort(function(a,b){return b.count-a.count||b.recent-a.recent||b.index-a.index;}),result=[],seen={},a=0,b=0;
+    function take(row){if(!row||seen['$'+row.index])return false;seen['$'+row.index]=true;result.push(row.item);return true;}
+    while(result.length<rows.length){while(a<latest.length&&!take(latest[a++])){}while(b<frequent.length&&!take(frequent[b++])){}}
+    return result;
+  }
+  function sortRecipes(recipes,meals){var uses={};Object.keys(meals||{}).forEach(function(date){mealIds(meals[date]).forEach(function(id){uses['$'+id]=(uses['$'+id]||0)+1;});});return prioritizeUsage(recipes,function(r,index){return r.createdAt||index;},function(r){return uses['$'+r.id]||0;});}
+  function sortRecentShopping(items){return prioritizeUsage(items,function(i,index){return i.lastUsedAt||index;},function(i){return i.useCount||0;});}
+  function stampRecipeCreation(next,previous,now){var old={};previous.recipes.forEach(function(r){old['$'+r.id]=r;});next.recipes.forEach(function(r){var before=old['$'+r.id];if(r.createdAt===undefined){if(before&&before.createdAt!==undefined)r.createdAt=before.createdAt;else if(!before)r.createdAt=now;}});return next;}
   function categoryOrder(order){var result=[];(Array.isArray(order)?order:[]).concat(shoppingCategories).forEach(function(category){if(shoppingCategories.indexOf(category)!==-1&&result.indexOf(category)===-1)result.push(category);});return result;}
   function moveCategory(order,category,index){var result=categoryOrder(order),from=result.indexOf(category);if(from<0)return result;result.splice(from,1);result.splice(Math.max(0,Math.min(result.length,index)),0,category);return result;}
   function unitInfo(unit){
@@ -95,29 +105,29 @@
     items.forEach(function(original){quantities(original).forEach(function(q,index){var item=clone(original);item.name=articleName(item.name);item.amount=q.amount;item.unit=q.unit;delete item.quantities;if(index)item.id=id();if(original.quantities&&original.quantities.length>1)item.sources=(original.sources||[]).filter(function(source){return unitKey(source.unit)===unitKey(q.unit)&&(source.amount===null)===(q.amount===null)&&quantityKind(source.amount)===quantityKind(q.amount);});var existing=result.filter(function(s){return sameShopping(s,item);})[0];
       if(!existing){result.push(clone(item));return;}
       if(existing.checked&&!item.checked){var keepId=existing.id,replacement=clone(item);Object.keys(existing).forEach(function(k){delete existing[k];});Object.keys(replacement).forEach(function(k){existing[k]=replacement[k];});existing.id=keepId;}
-      else if(existing.checked===item.checked){setQuantities(existing,mergeQuantities(quantities(existing),quantities(item)));existing.sources=mergeSources(existing.sources,item.sources);}
+      else if(existing.checked===item.checked){setQuantities(existing,mergeQuantities(quantities(existing),quantities(item)));existing.sources=mergeSources(existing.sources,item.sources);if(item.lastUsedAt)existing.lastUsedAt=Math.max(existing.lastUsedAt||0,item.lastUsedAt);if(item.useCount)existing.useCount=Math.max(existing.useCount||0,item.useCount);}
     });});return result;
   }
   function addShopping(state,items){
-    var next=clone(state);next.shopping=consolidateShopping(next.shopping);
+    var next=clone(state),usedAt=Date.now();next.shopping=consolidateShopping(next.shopping);
     items.forEach(function(original){quantities(original).forEach(function(q){var item=clone(original);item.name=articleName(item.name);item.amount=q.amount;item.unit=q.unit;delete item.quantities;var existing=next.shopping.filter(function(s){return sameShopping(s,item);})[0];
-      if(existing){
+      if(existing){existing.lastUsedAt=usedAt;existing.useCount=(existing.useCount||0)+1;
         if(existing.checked){setQuantities(existing,quantities(item));existing.sources=clone(item.sources||[]);existing.checked=false;}
         else{setQuantities(existing,mergeQuantities(quantities(existing),quantities(item)));existing.sources=mergeSources(existing.sources,item.sources);}
-      }else{var entry=clone(item);entry.id=id();entry.checked=false;entry.sources=clone(item.sources||[]);setQuantities(entry,quantities(entry));next.shopping.push(entry);}
+      }else{var entry=clone(item);entry.id=id();entry.checked=false;entry.lastUsedAt=usedAt;entry.useCount=1;entry.sources=clone(item.sources||[]);setQuantities(entry,quantities(entry));next.shopping.push(entry);}
     });});return next;
   }
   function shoppingSuggestions(query,state){
     var names=[],seen={},q=normalize(query).replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u');
     function add(name,unit){var key=itemKey(name);if(!name||seen['$'+key])return;seen['$'+key]=true;names.push({name:articleName(name),unit:unit||'Stück'});}
-    (state.shopping||[]).forEach(function(i){add(i.name,i.unit);});(state.recipes||[]).forEach(function(r){r.ingredients.forEach(function(i){add(i.name,i.unit);});});
+    sortRecentShopping(state.shopping||[]).forEach(function(i){add(i.name,i.unit);});(state.recipes||[]).forEach(function(r){r.ingredients.forEach(function(i){add(i.name,i.unit);});});
     ['Äpfel','Bananen','Brot','Brötchen','Butter','Eier','Milch','Käse','Feta','Joghurt','Sahne','Tomaten','Paprika','Kartoffeln','Zwiebeln','Knoblauch','Karotten','Gurken','Zucchini','Zitronen','Orangen','Salat','Spinat','Brokkoli','Pilze','Reis','Nudeln','Mehl','Haferflocken','Salz','Pfeffer','Zucker','Olivenöl','Honig','Lachs','Hähnchen','Wasser','Kaffee','Tee','Apfelsaft','Schokolade','Spülmittel','Toilettenpapier','Zahnpasta'].forEach(function(name){add(name,'Stück');});
     return names.filter(function(i){return q&&normalize(i.name).indexOf(q)!==-1;}).sort(function(a,b){var x=normalize(a.name),y=normalize(b.name);return (x===q?-2:x.indexOf(q)===0?-1:0)-(y===q?-2:y.indexOf(q)===0?-1:0);}).slice(0,5);
   }
   function changeLastAddition(state,last,amount,unit){
     var next=clone(state),index=-1;next.shopping.forEach(function(i,j){if(i.id===last.id)index=j;});if(index<0||next.shopping[index].checked)return null;
     var item=next.shopping[index],values=quantities(item),found=false;values.forEach(function(q){if(!found&&typeof q.amount==='number'&&unitKey(q.unit)===unitKey(last.unit)&&q.amount>=last.amount){q.amount=Math.round((q.amount-last.amount)*1000)/1000;found=true;}});if(!found)return null;values=values.filter(function(q){return q.amount===null||!!amountBounds(q.amount);});if(values.length)setQuantities(item,values);else next.shopping.splice(index,1);
-    next=addShopping(next,[{name:last.name,amount:amount,unit:unit,sources:[]}]);return next;
+    next=addShopping(next,[{name:last.name,amount:amount,unit:unit,sources:[]}]);if(unitKey(unit)===unitKey(last.unit)&&item.useCount!==undefined)next.shopping.forEach(function(entry){if(sameShopping(entry,{name:last.name,unit:unit}))entry.useCount=item.useCount;});return next;
   }
   function isOptionalIngredient(item){return item.optional===true||/\(optional\)|^optional\s*:/i.test(item.name);}
   function recipeIngredients(r,indices,date) {
@@ -128,7 +138,7 @@
     });
   }
   function mealIds(value){return Array.isArray(value)?value.slice():value?[value]:[];}
-  function ingredientsForWeek(state,week,selectedDates){var next={shopping:[]};for(var i=0;i<7;i++){var date=addDays(week,i);mealIds(state.meals[date]).forEach(function(id){if(selectedDates&&selectedDates.indexOf(date)===-1&&selectedDates.indexOf(date+'|'+id)===-1)return;var r=state.recipes.filter(function(x){return x.id===id;})[0];if(r)next=addShopping(next,recipeIngredients(r,null,date));});}return next.shopping;}
+  function ingredientsForWeek(state,week,selectedDates){var next={shopping:[]};for(var i=0;i<7;i++){var date=addDays(week,i);mealIds(state.meals[date]).forEach(function(id){if(selectedDates&&selectedDates.indexOf(date)===-1&&selectedDates.indexOf(date+'|'+id)===-1)return;var r=state.recipes.filter(function(x){return x.id===id;})[0];if(r)next=addShopping(next,recipeIngredients(r,null,date));});}next.shopping.forEach(function(item){delete item.lastUsedAt;delete item.useCount;});return next.shopping;}
   function normalizeEventTime(value){value=String(value||'').trim();var m=value.match(/^(\d{1,2})(?::(\d{2}))?$/);if(!m||+m[1]>23||m[2]!==undefined&&+m[2]>59)return '';return pad(+m[1])+':'+(m[2]||'00');}
   function ingredientInitials(name){var words=String(name||'').replace(/[^a-zA-ZäöüÄÖÜß0-9 ]/g,' ').trim().split(/\s+/);return (words.length>1?words[0].charAt(0)+words[1].charAt(0):words[0].slice(0,2)).toUpperCase();}
   function ingredientIcon(name) {
@@ -175,5 +185,5 @@
   function calendarDayDelta(from,to){return Math.round((Date.UTC(+to.slice(0,4),+to.slice(5,7)-1,+to.slice(8,10))-Date.UTC(+from.slice(0,4),+from.slice(5,7)-1,+from.slice(8,10)))/86400000);}
   function shiftCalendarEvent(event,from,to){var next=clone(event),delta=calendarDayDelta(from,to);next.date=addDays(next.date,delta);if(next.endDate)next.endDate=addDays(next.endDate,delta);return next;}
   function movePlannedMeal(state,id,from,to){var next=clone(state),origin=mealIds(next.meals[from]),target=mealIds(next.meals[to]);if(from===to)return next;if(origin.indexOf(id)===-1)throw new Error('Das Gericht wurde inzwischen verschoben.');if(target.indexOf(id)===-1){if(target.length>=10)throw new Error('Bis zu zehn Gerichte pro Tag.');target.push(id);}origin=origin.filter(function(value){return value!==id;});if(origin.length)next.meals[from]=origin;else delete next.meals[from];next.meals[to]=target;return next;}
-  root.HubCore={shiftCalendarEvent:shiftCalendarEvent,movePlannedMeal:movePlannedMeal,mealIds:mealIds,quickAmounts:quickAmounts,normalizeEventTime:normalizeEventTime,ingredientInitials:ingredientInitials,isOptionalIngredient:isOptionalIngredient,recipeCategories:recipeCategories,activeRecipeFilters:activeRecipeFilters,amountBounds:amountBounds,scaleAmount:scaleAmount,eventLastDay:eventLastDay,eventOnDay:eventOnDay,eventDayCount:eventDayCount,eventOngoing:eventOngoing,upcomingEvents:upcomingEvents,articleName:articleName,sortShopping:sortShopping,categoryOrder:categoryOrder,moveCategory:moveCategory,unitKey:unitKey,sameShopping:sameShopping,shoppingSuggestions:shoppingSuggestions,changeLastAddition:changeLastAddition,day:day,pad:pad,parseDay:parseDay,addDays:addDays,monday:monday,id:id,escape:escape,seed:seed,scaleRecipe:scaleRecipe,resetTimer:resetTimer,popularFilters:popularFilters,ingredientsForWeek:ingredientsForWeek,normalize:normalize,tags:tags,clone:clone,addShopping:addShopping,shoppingCategories:shoppingCategories,shoppingCategory:shoppingCategory,itemKey:itemKey,quantities:quantities,setQuantities:setQuantities,consolidateShopping:consolidateShopping,recipeIngredients:recipeIngredients,ingredientIcon:ingredientIcon,suggestImage:suggestImage,recipeImage:recipeImage,monthStart:monthStart,shiftMonth:shiftMonth,monthDays:monthDays,amount:amount};
+  root.HubCore={sortRecipes:sortRecipes,sortRecentShopping:sortRecentShopping,stampRecipeCreation:stampRecipeCreation,shiftCalendarEvent:shiftCalendarEvent,movePlannedMeal:movePlannedMeal,mealIds:mealIds,quickAmounts:quickAmounts,normalizeEventTime:normalizeEventTime,ingredientInitials:ingredientInitials,isOptionalIngredient:isOptionalIngredient,recipeCategories:recipeCategories,activeRecipeFilters:activeRecipeFilters,amountBounds:amountBounds,scaleAmount:scaleAmount,eventLastDay:eventLastDay,eventOnDay:eventOnDay,eventDayCount:eventDayCount,eventOngoing:eventOngoing,upcomingEvents:upcomingEvents,articleName:articleName,sortShopping:sortShopping,categoryOrder:categoryOrder,moveCategory:moveCategory,unitKey:unitKey,sameShopping:sameShopping,shoppingSuggestions:shoppingSuggestions,changeLastAddition:changeLastAddition,day:day,pad:pad,parseDay:parseDay,addDays:addDays,monday:monday,id:id,escape:escape,seed:seed,scaleRecipe:scaleRecipe,resetTimer:resetTimer,popularFilters:popularFilters,ingredientsForWeek:ingredientsForWeek,normalize:normalize,tags:tags,clone:clone,addShopping:addShopping,shoppingCategories:shoppingCategories,shoppingCategory:shoppingCategory,itemKey:itemKey,quantities:quantities,setQuantities:setQuantities,consolidateShopping:consolidateShopping,recipeIngredients:recipeIngredients,ingredientIcon:ingredientIcon,suggestImage:suggestImage,recipeImage:recipeImage,monthStart:monthStart,shiftMonth:shiftMonth,monthDays:monthDays,amount:amount};
 }(typeof window !== 'undefined' ? window : globalThis));

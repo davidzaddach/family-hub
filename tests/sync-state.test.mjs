@@ -49,3 +49,6 @@ test('unchanged polling does not rewrite device storage or clear pending changes
  let writes=0;const storage=memory(),set=storage.setItem;storage.setItem=(k,v)=>{writes++;set(k,v);};const store=client(empty(),storage);const count=writes;
  store.receive({version:1,state:empty()});assert.equal(writes,count);const next=empty();next.shopping.push({id:'milk'});store.change(next);const pendingWrites=writes;store.receive({version:1,state:empty()});assert.equal(writes,pendingWrites);assert.equal(store.pending(),true);
 });
+test('usage-only differences from two devices merge without a user conflict',()=>{
+ const base=empty();base.shopping.push({id:'milk',useCount:2,lastUsedAt:10});const a=clone(base),b=clone(base);a.shopping[0].useCount=3;a.shopping[0].lastUsedAt=20;b.shopping[0].useCount=3;b.shopping[0].lastUsedAt=30;const merged=S.reconcile(base,a,b);assert.equal(merged.conflicts.length,0);assert.equal(merged.state.shopping[0].lastUsedAt,30);assert.equal(merged.state.shopping[0].useCount,3);
+});

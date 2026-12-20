@@ -5,7 +5,7 @@
  function equal(a,b){if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;if(Array.isArray(a)!==Array.isArray(b))return false;var x=Object.keys(a),y=Object.keys(b);return x.length===y.length&&x.every(function(k){return Object.prototype.hasOwnProperty.call(b,k)&&equal(a[k],b[k]);});}
  function reconcile(base,local,remote,preference){var conflicts=[];
   function conflict(path,a,b){conflicts.push(path.join(' / '));return copy(preference==='remote'?b:a);}
-  function merge(a,b,c,path){if(equal(b,a))return copy(c);if(equal(c,a)||equal(b,c))return copy(b);
+  function merge(a,b,c,path){if(equal(b,a))return copy(c);if(equal(c,a)||equal(b,c))return copy(b);var field=path[path.length-1];if(typeof b==='number'&&typeof c==='number'&&(field==='lastUsedAt'||field==='useCount'||field==='createdAt'))return field==='createdAt'?Math.min(b,c):Math.max(b,c);
    if(b===undefined||c===undefined)return conflict(path,b,c);
    if(b&&c&&typeof b==='object'&&typeof c==='object'){
     if(Array.isArray(b)&&Array.isArray(c)){
