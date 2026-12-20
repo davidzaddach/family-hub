@@ -10,7 +10,7 @@ Private Familien-Web-App für Rezepte, Wochenplan, Einkaufsliste, gemeinsamen Ka
 - Google-Termine werden etwa jede Minute und beim Zurückkehren in die App aktualisiert. Mehrtägige Termine erscheinen als Zeitraum, laufende zuerst und in Woche/Monat an allen betroffenen Tagen.
 - Responsive Bedienung, Zutatenkacheln mit Mengen/Quellen, Rezeptfilter, Portionsskalierung, bebilderter Wochenplan und Timer.
 - Versionierte Datenexporte/-importe inklusive eigener Rezeptfotos. Backups enthalten private Daten und sind unverschlüsselt; Zugangsdaten und externe Google-Termine gehören nicht zum Backup.
-- 76 automatisierte Tests sowie Browserprüfungen. Anmeldung und beidseitige Synchronisation auf Nutzergeräten bestätigt; Kalenderanzeige und Aktualisierung auf dem iPhone bestätigt. Nicht jede Funktion ist auf dem physischen iPad vollständig abgenommen.
+- 148 automatisierte Tests sowie Browserprüfungen. Anmeldung und beidseitige Synchronisation auf Nutzergeräten bestätigt; Kalenderanzeige und Aktualisierung auf dem iPhone bestätigt. Nicht jede Funktion ist auf dem physischen iPad vollständig abgenommen.
 
 ## Lokal starten
 
@@ -57,7 +57,7 @@ Frontend ohne Build-Schritt: ES5, XHR, Flexbox und lokal ausgelieferte Dateien. 
 
 ## Bekannte Grenzen
 
-Keine Offline-Schreibwarteschlange, kein verlässliches Hintergrundsignal des Timers, keine Push-Aktualisierung von Google-Terminen und keine getrennten Familienrollen. Alle für die App freigegebenen Nutzer können den gemeinsamen Bestand verwalten. Echte Google-Schreibvorgänge sind automatisiert mit Testantworten geprüft; ein vollständiger realer Schreib-Roundtrip und ein kompletter Foto-Backup-Restore auf den Nutzergeräten bleiben offen. Bestehende echte Termine wurden für Tests nicht verändert.
+Cloud-Änderungen werden vor der Übertragung lokal gesichert und beim Wiederverbinden automatisch abgeglichen. Der Status zeigt erst nach Serverbestätigung „Synchronisiert“; ausstehende Änderungen und Verbindungsfehler erscheinen als roter Hinweis. Unabhängige Änderungen zweier Geräte werden zusammengeführt, widersprüchliche Angaben bleiben bis zur Auswahl lokal erhalten. Die Sicherung ersetzt kein externes Backup: Löschen der App oder der Website-Daten kann noch nicht übertragene Änderungen entfernen. Kein verlässliches Hintergrundsignal des Timers, keine Push-Aktualisierung von Google-Terminen und keine getrennten Familienrollen. Alle für die App freigegebenen Nutzer können den gemeinsamen Bestand verwalten. Echte Google-Schreibvorgänge sind automatisiert mit Testantworten geprüft; ein vollständiger realer Schreib-Roundtrip und ein kompletter Foto-Backup-Restore auf den Nutzergeräten bleiben offen. Bestehende echte Termine wurden für Tests nicht verändert.
 
 ### Ingredient symbol catalog
 
